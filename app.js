@@ -1,7 +1,6 @@
 const AI_API_URL = 'https://vizit-ai-backend.n30n41ks.workers.dev';
 const CHAT_HISTORY_KEY = 'vizit_chat_history';
 const CHAT_SESSION_KEY = 'chat_session_id';
-const STAR_MODE_KEY = 'vizit_star_mode';
 const WELCOME_TEXT =
   'Привет! Я цифровой помощник Ярослава. Спроси меня о его навыках или проектах (например, про AutoFix под Android, Telegram-бота с GigaChat, HelpDesk на C# или Flutter-приложение)!';
 
@@ -192,44 +191,12 @@ function initEmailCopy() {
   });
 }
 
-function getStarMode() {
-  try {
-    return localStorage.getItem(STAR_MODE_KEY) === 'stars' ? 'stars' : 'constellations';
-  } catch (e) {
-    return 'constellations';
-  }
-}
-
 function initStarfield() {
   const canvas = document.getElementById('space-canvas');
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-
-  let starMode = getStarMode();
-  const modeToggleBtn = document.getElementById('star-mode-toggle');
-  const modeLabel = document.getElementById('star-mode-label');
-
-  const syncModeUI = () => {
-    if (modeToggleBtn) {
-      modeToggleBtn.setAttribute('aria-pressed', starMode === 'constellations' ? 'true' : 'false');
-    }
-    if (modeLabel) {
-      modeLabel.textContent = starMode === 'constellations' ? 'Созвездия' : 'Звёзды';
-    }
-  };
-  syncModeUI();
-
-  if (modeToggleBtn) {
-    modeToggleBtn.addEventListener('click', () => {
-      starMode = starMode === 'constellations' ? 'stars' : 'constellations';
-      try {
-        localStorage.setItem(STAR_MODE_KEY, starMode);
-      } catch (e) {}
-      syncModeUI();
-    });
-  }
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const starCount = window.innerWidth < 640 ? 95 : 140;
@@ -305,33 +272,31 @@ function initStarfield() {
 
     ctx.clearRect(0, 0, w, h);
 
-    if (starMode === 'constellations') {
-      ctx.lineWidth = 0.7;
-      for (let i = 0; i < stars.length; i++) {
-        const a = stars[i];
-        for (let j = i + 1; j < stars.length; j++) {
-          const b = stars[j];
-          const dist = Math.hypot(a.x - b.x, a.y - b.y);
-          if (dist < linkDist) {
-            const alpha = (1 - dist / linkDist) * (dark ? 0.16 : 0.12);
-            ctx.strokeStyle = `rgba(${lineRgb}, ${alpha.toFixed(3)})`;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
+    ctx.lineWidth = 0.7;
+    for (let i = 0; i < stars.length; i++) {
+      const a = stars[i];
+      for (let j = i + 1; j < stars.length; j++) {
+        const b = stars[j];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dist < linkDist) {
+          const alpha = (1 - dist / linkDist) * (dark ? 0.16 : 0.12);
+          ctx.strokeStyle = `rgba(${lineRgb}, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
         }
+      }
 
-        if (pointer.x > 0) {
-          const mdist = Math.hypot(a.x - pointer.x, a.y - pointer.y);
-          if (mdist < 150) {
-            const alpha = (1 - mdist / 150) * (dark ? 0.38 : 0.25);
-            ctx.strokeStyle = `rgba(${lineRgb}, ${alpha.toFixed(3)})`;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(pointer.x, pointer.y);
-            ctx.stroke();
-          }
+      if (pointer.x > 0) {
+        const mdist = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+        if (mdist < 150) {
+          const alpha = (1 - mdist / 150) * (dark ? 0.38 : 0.25);
+          ctx.strokeStyle = `rgba(${lineRgb}, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.stroke();
         }
       }
     }
