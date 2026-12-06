@@ -40,22 +40,31 @@ const SYSTEM_INSTRUCTION = `
 `;
 
 const TRIGGER_KEYWORDS = [
-  "internship",
-  "vacancy",
-  "работа",
+  "intern",
+  "vacanc",
+  "работ",
   "job",
   "offer",
   "interview",
-  "стажировка",
+  "интервью",
+  "стаж",
   "google",
   "yandex",
   "яндекс",
-  "вакансия",
+  "ваканс",
   "проект",
   "заказ",
-  "сотрудничество",
+  "сотруднич",
+  "собесед",
+  "предлож",
+  "резюме",
   "hire",
   "оффер",
+  "наня",
+  "контакт",
+  "телеграм",
+  "telegram",
+  "почт",
 ];
 
 const MAX_MESSAGE_LENGTH = 500;
