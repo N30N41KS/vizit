@@ -1,0 +1,231 @@
+:root {
+  --ctos-bg: #05070b;
+  --ctos-panel: rgba(9, 13, 20, 0.82);
+  --ctos-panel-solid: #0a0f18;
+  --ctos-border: rgba(56, 189, 248, 0.22);
+  --ctos-border-strong: rgba(0, 229, 255, 0.65);
+  --ctos-cyan: #00e5ff;
+  --ctos-cyan-dim: rgba(0, 229, 255, 0.12);
+  --ctos-amber: #f59e0b;
+  --ctos-green: #10b981;
+  --ctos-text: #e2e8f0;
+  --ctos-muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ctos-bg);
+  color: var(--ctos-text);
+}
+
+body {
+  background-color: var(--ctos-bg);
+  color: var(--ctos-text);
+  overflow-x: hidden;
+}
+
+/* Subtle ctOS CRT scanlines (very light so readability stays 100%) */
+.ctos-scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 3px,
+    rgba(0, 229, 255, 0.022) 4px
+  );
+}
+
+/* Sharp chamfered Watch Dogs panel */
+.ctos-panel {
+  position: relative;
+  background: var(--ctos-panel);
+  border: 1px solid var(--ctos-border);
+  backdrop-filter: blur(12px);
+  clip-path: polygon(
+    0 12px,
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%
+  );
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+}
+
+.ctos-panel:hover {
+  border-color: var(--ctos-border-strong);
+  box-shadow: 0 0 28px -10px rgba(0, 229, 255, 0.35);
+}
+
+/* Tactical corner bracket accents */
+.ctos-brackets {
+  position: relative;
+}
+.ctos-brackets::before,
+.ctos-brackets::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--ctos-cyan);
+  pointer-events: none;
+  opacity: 0.55;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.ctos-brackets::before {
+  top: 8px;
+  left: 8px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+.ctos-brackets::after {
+  bottom: 8px;
+  right: 8px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+.ctos-brackets:hover::before,
+.ctos-brackets:hover::after {
+  opacity: 1;
+}
+
+/* Tactical grid backdrop inside profiler */
+.ctos-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Buttons & Nav Tabs */
+.ctos-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--ctos-cyan);
+  background: var(--ctos-cyan);
+  color: #030712;
+  clip-path: polygon(0 8px, 8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+  transition: filter 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+.ctos-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.ctos-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--ctos-border-strong);
+  background: rgba(0, 229, 255, 0.07);
+  color: var(--ctos-cyan);
+  clip-path: polygon(0 8px, 8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+.ctos-btn-outline:hover {
+  background: rgba(0, 229, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.ctos-nav-link {
+  position: relative;
+  padding: 0.45rem 0.85rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ctos-muted);
+  border: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+@media (max-width: 639px) {
+  .ctos-nav-link {
+    padding: 0.35rem 0.55rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+  }
+}
+.ctos-nav-link:hover {
+  color: var(--ctos-cyan);
+  border-color: var(--ctos-border);
+  background: rgba(0, 229, 255, 0.05);
+}
+.ctos-nav-link.active {
+  color: var(--ctos-cyan);
+  border-color: var(--ctos-border-strong);
+  background: rgba(0, 229, 255, 0.1);
+}
+
+.ctos-filter-btn {
+  padding: 0.45rem 0.9rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--ctos-border);
+  background: rgba(10, 15, 24, 0.75);
+  color: var(--ctos-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.ctos-filter-btn:hover {
+  color: var(--ctos-cyan);
+  border-color: var(--ctos-border-strong);
+}
+.ctos-filter-btn.active {
+  background: var(--ctos-cyan);
+  color: #030712;
+  border-color: var(--ctos-cyan);
+  font-weight: 700;
+}
+
+/* Scrollbar for chat & terminal */
+#ai-chat-messages::-webkit-scrollbar,
+#ctos-terminal-out::-webkit-scrollbar {
+  width: 5px;
+}
+#ai-chat-messages::-webkit-scrollbar-track,
+#ctos-terminal-out::-webkit-scrollbar-track {
+  background: transparent;
+}
+#ai-chat-messages::-webkit-scrollbar-thumb,
+#ctos-terminal-out::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.35);
+}
+
+.typing-indicator span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: var(--ctos-cyan);
+  animation: typing 1s infinite;
+}
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}

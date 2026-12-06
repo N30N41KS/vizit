@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ctOS // База проектов (10 узлов) — N30N41KS</title>
+  <meta name="description" content="Полный список проектов Ярослава Зяблова (N30N41KS): Android (Kotlin/Java), Flutter, C# WPF, Python боты, PostgreSQL и веб-приложения.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2305070b'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%2300e5ff' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2300e5ff' font-family='monospace' font-weight='bold' font-size='22'%3EctOS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Tektur:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Tektur', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="./ctos.css">
+  <script src="https://unpkg.com/lucide@1.88.0/dist/umd/lucide.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body class="min-h-screen font-sans relative">
+
+  <canvas id="space-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+  <div class="ctos-scanlines" aria-hidden="true"></div>
+
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- ctOS Top Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-cyan-500/20 bg-[#05070b]/85 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <a href="./index.html" class="flex items-center gap-2.5 font-mono text-sm font-bold tracking-wider text-white">
+          <span class="px-2 py-0.5 bg-cyan-400 text-slate-950 font-extrabold">ctOS</span>
+          <span class="hidden sm:inline text-cyan-400/90">// N30N41KS</span>
+        </a>
+
+        <nav class="flex items-center gap-1 sm:gap-2" aria-label="Навигация по страницам">
+          <a href="./index.html" class="ctos-nav-link"><span class="hidden sm:inline">01 // </span>Профиль</a>
+          <a href="./projects.html" class="ctos-nav-link active"><span class="hidden sm:inline">02 // </span>Проекты<span class="hidden sm:inline"> [10]</span></a>
+          <a href="./contacts.html" class="ctos-nav-link"><span class="hidden sm:inline">03 // </span>Связь</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
+
+      <!-- Header + Interactive Filters -->
+      <section class="ctos-panel ctos-grid p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-widest text-cyan-400 mb-2">
+              DATABASE // REPOSITORY_INDEX
+            </div>
+            <h1 class="font-display text-2xl sm:text-4xl font-extrabold uppercase text-white">
+              Все проекты
+            </h1>
+            <p class="mt-2 text-sm text-slate-300 max-w-2xl">
+              Полный реестр репозиториев и веб-приложений с GitHub <span class="font-mono text-cyan-400">N30N41KS</span>: от нативного Android и Flutter до десктопа на C#, Telegram-ботов и SQL-баз.
+            </p>
+          </div>
+          <div class="font-mono text-xs border border-cyan-500/30 bg-[#060a11] px-4 py-2.5 text-slate-300 shrink-0">
+            ACTIVE_NODES: <span id="visible-nodes-count" class="text-cyan-400 font-bold">10</span> / 10
+          </div>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-cyan-500/20 flex flex-wrap gap-2" role="group" aria-label="Фильтр проектов">
+          <button type="button" data-filter="all" class="ctos-filter-btn active">ALL [10]</button>
+          <button type="button" data-filter="mobile" class="ctos-filter-btn">MOBILE // ANDROID &amp; FLUTTER [3]</button>
+          <button type="button" data-filter="bots" class="ctos-filter-btn">PYTHON &amp; TG [2]</button>
+          <button type="button" data-filter="desktop" class="ctos-filter-btn">C# &amp; SQL [2]</button>
+          <button type="button" data-filter="web" class="ctos-filter-btn">WEB &amp; SPA [3]</button>
+        </div>
+      </section>
+
+      <!-- All 10 Real Projects -->
+      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- 01 AutoFix -->
+        <article class="project-node ctos-panel ctos-brackets p-6 flex flex-col justify-between" data-category="mobile">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-3">
+              <span class="text-cyan-400">NODE_01 // MOBILE</span>
+              <span class="text-amber-400">JAVA / KOTLIN</span>
+            </div>
+            <h2 class="font-display text-lg font-bold text-white mb-2">AutoFix (Автосервис)</h2>
+            <p class="text-sm text-slate-300 mb-5">
+              Нативное Android-приложение для учёта заявок на ремонт и покраску авто с выделенным репозиторием БД и статистикой.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-5">
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Android SDK</span>
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Java/Kotlin</span>
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">SQLite</span>
+            </div>
+            <a href="https://github.com/N30N41KS/AutoFix" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-cyan-400 hover:underline inline-flex items-center gap-1.5">
+              Исходный код <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 02 HelpDesk -->
+        <article class="project-node ctos-panel ctos-brackets p-6 flex flex-col justify-between" data-category="desktop">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-3">
+              <span class="text-cyan-400">NODE_02 // DESKTOP</span>
+              <span class="text-amber-400">C# / WPF</span>
+            </div>
+            <h2 class="font-display text-lg font-bold text-white mb-2">HelpDesk System</h2>
+            <p class="text-sm text-slate-300 mb-5">
+              Десктопное приложение на C# (WPF / XAML) для службы поддержки: модели данных, сервисы, представления, БД и документация.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-5">
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">C#</span>
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">WPF / XAML</span>
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Database</span>
+            </div>
+            <a href="https://github.com/N30N41KS/HelpDesk" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-cyan-400 hover:underline inline-flex items-center gap-1.5">
+              Исходный код <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 03 chemp_android -->
+        <article class="project-node ctos-panel ctos-brackets p-6 flex flex-col justify-between" data-category="mobile">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-3">
+              <span class="text-cyan-400">NODE_03 // CROSS-PLATFORM</span>
+              <span class="text-amber-400">FLUTTER / DART</span>
+            </div>
+            <h2 class="font-display text-lg font-bold text-white mb-2">Championship Mobile App</h2>
+            <p class="text-sm text-slate-300 mb-5">
+              Мобильное Flutter-приложение (Dart) для чемпионата: онбординг, авторизация, расписание матчей, встроенный чат и таб-навигация.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-5">
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Flutter</span>
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Dart</span>
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Android</span>
+            </div>
+            <a href="https://github.com/N30N41KS/chemp_android" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-cyan-400 hover:underline inline-flex items-center gap-1.5">
+              Исходный код <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 04 CPPK-BOT -->
+        <article class="project-node ctos-panel ctos-brackets p-6 flex flex-col justify-between" data-category="bots">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-3">
+              <span class="text-cyan-400">NODE_04 // AI BOT</span>
+              <span class="text-amber-400">PYTHON / LLM</span>
+            </div>
+            <h2 class="font-display text-lg font-bold text-white mb-2">CPPK-BOT (Помощник Ж/Д)</h2>
+            <p class="text-sm text-slate-300 mb-5">
+              Асинхронный Telegram-бот на aiogram 3: принимает обращения, классифицирует и приоритизирует их через GigaChat API.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-5">
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Python</span>
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">aiogram 3</span>
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">GigaChat API</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <a href="https://github.com/N30N41KS/CPPK-BOT" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-cyan-400 hover:underline inline-flex items-center gap-1">
+                Код <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+              <a href="https://t.me/CPPKHELP_BOT" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-emerald-400 hover:underline inline-flex items-center gap-1">
+                Открыть бота <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 cppk-webapp -->
+        <article class="project-node ctos-panel ctos-brackets p-6 flex flex-col justify-between" data-category="bots">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-3">
+              <span class="text-cyan-400">NODE_05 // MINI APP</span>
+              <span class="text-amber-400">TELEGRAM WEBAPP</span>
+            </div>
+            <h2 class="font-display text-lg font-bold text-white mb-2">Web-App для бота ЦППК</h2>
+            <p class="text-sm text-slate-300 mb-5">
+              Telegram Mini App со схемами маршрутов и МЦД, fuzzy-поиском станций, динамическими темами и Haptic Feedback.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-5">
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Telegram API</span>
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">UX/UI</span>
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">JavaScript</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <a href="https://n30n41ks.github.io/cppk-webapp/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-emerald-400 hover:underline inline-flex items-center gap-1">
+                Демо <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+              <a href="https://github.com/N30N41KS/cppk-webapp" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-cyan-400 hover:underline inline-flex items-center gap-1">
+                Код <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06 android-labs -->
+        <article class="project-node ctos-panel ctos-brackets p-6 flex flex-col justify-between" data-category="mobile">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-3">
+              <span class="text-cyan-400">NODE_06 // MOBILE</span>
+              <span class="text-amber-400">KOTLIN</span>
+            </div>
+            <h2 class="font-display text-lg font-bold text-white mb-2">Android Modules &amp; Widgets</h2>
+            <p class="text-sm text-slate-300 mb-5">
+              Многоэкранный Android-проект на Kotlin: настраиваемые виджеты рабочего стола, работа с мультимедиа, анимациями и БД SQLite.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-5">
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Kotlin</span>
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">AppWidgets</span>
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">SQLite</span>
+            </div>
+            <a href="https://github.com/N30N41KS/android-labs" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-cyan-400 hover:underline inline-flex items-center gap-1.5">
+              Исходный код <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 07 webcfgpc -->
+        <article class="project-node ctos-panel ctos-brackets p-6 flex flex-col justify-between" data-category="web">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-3">
+              <span class="text-cyan-400">NODE_07 // WEB</span>
+              <span class="text-amber-400">E-COMMERCE</span>
+            </div>
+            <h2 class="font-display text-lg font-bold text-white mb-2">CyberCore (Магазин ПК)</h2>
+            <p class="text-sm text-slate-300 mb-5">
+              Многостраничный e-commerce концепт магазина кастомной сборки ПК: интерактивный конфигуратор, вики и корзина на LocalStorage.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-5">
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">HTML/CSS</span>
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Vanilla JS</span>
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">LocalStorage</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <a href="https://n30n41ks.github.io/webcfgpc/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-emerald-400 hover:underline inline-flex items-center gap-1">
+                Демо <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+              <a href="https://github.com/N30N41KS/webcfgpc" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-cyan-400 hover:underline inline-flex items-center gap-1">
+                Код <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 08 Saba -->
+        <article class="project-node ctos-panel ctos-brackets p-6 flex flex-col justify-between" data-category="web">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-3">
+              <span class="text-cyan-400">NODE_08 // WEB APP</span>
+              <span class="text-amber-400">LIVE CLOUD</span>
+            </div>
+            <h2 class="font-display text-lg font-bold text-white mb-2">Платформа исследования (Saba)</h2>
+            <p class="text-sm text-slate-300 mb-5">
+              Веб-система для спортивно-медицинского опроса гимнастов со сбором ответов в реальном времени через облачную синхронизацию и печатью отчётов.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-5">
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">HTML5</span>
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Tailwind CSS</span>
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Cloud Sync</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <a href="https://n30n41ks.github.io/Saba/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-emerald-400 hover:underline inline-flex items-center gap-1">
+                Демо <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+              <a href="https://github.com/N30N41KS/Saba" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-cyan-400 hover:underline inline-flex items-center gap-1">
+                Код <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 09 sitevolbor -->
+        <article class="project-node ctos-panel ctos-brackets p-6 flex flex-col justify-between" data-category="web">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-3">
+              <span class="text-cyan-400">NODE_09 // SPA</span>
+              <span class="text-amber-400">FRONTEND</span>
+            </div>
+            <h2 class="font-display text-lg font-bold text-white mb-2">История вольной борьбы</h2>
+            <p class="text-sm text-slate-300 mb-5">
+              Информационный SPA веб-сайт об истории вольной борьбы с интерактивными модальными окнами, характеристиками борцов и SVG-генерацией.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-5">
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">HTML/CSS</span>
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">JavaScript</span>
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">SPA</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <a href="https://n30n41ks.github.io/sitevolbor/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-emerald-400 hover:underline inline-flex items-center gap-1">
+                Демо <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+              <a href="https://github.com/N30N41KS/sitevolbor" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-cyan-400 hover:underline inline-flex items-center gap-1">
+                Код <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10 OP_BD -->
+        <article class="project-node ctos-panel ctos-brackets p-6 flex flex-col justify-between" data-category="desktop">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-3">
+              <span class="text-cyan-400">NODE_10 // DATABASE</span>
+              <span class="text-amber-400">POSTGRESQL</span>
+            </div>
+            <h2 class="font-display text-lg font-bold text-white mb-2">Базы данных (OP_BD)</h2>
+            <p class="text-sm text-slate-300 mb-5">
+              Проектирование реляционных баз данных на PostgreSQL: схемы таблиц (продавцы, товары, клиенты, заказы), SQL-скрипты и резервные копии.
+            </p>
+          </div>
+          <div>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-5">
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">PostgreSQL</span>
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">PL/pgSQL</span>
+              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">SQL</span>
+            </div>
+            <a href="https://github.com/N30N41KS/OP_BD" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-cyan-400 hover:underline inline-flex items-center gap-1.5">
+              Исходный код <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <footer class="border-t border-cyan-500/15 py-6 text-center font-mono text-xs text-slate-500">
+      <p>ctOS_PORTFOLIO // © <span id="year"></span> Зяблов Ярослав (N30N41KS)</p>
+    </footer>
+  </div>
+
+  <!-- DedSec AI Proxy Floating Button & Window -->
+  <button id="ai-chat-toggle" type="button" class="fixed bottom-6 right-6 px-4 py-3.5 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-mono text-xs font-bold uppercase tracking-wider shadow-[0_0_24px_rgba(0,229,255,0.45)] flex items-center gap-2 z-50 cursor-pointer" style="clip-path: polygon(0 8px, 8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);" aria-label="Открыть чат с ИИ">
+    <i data-lucide="terminal-square" class="w-4 h-4 pointer-events-none"></i>
+    <span class="hidden sm:inline">AI_PROXY</span>
+  </button>
+
+  <div id="ai-chat-window" role="dialog" aria-label="ctOS AI Помощник" class="fixed bottom-24 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 border border-cyan-500/50 bg-[#070b12]/95 backdrop-blur-xl shadow-[0_0_40px_rgba(0,229,255,0.2)] flex-col hidden z-50 overflow-hidden">
+    <div class="px-4 py-3 bg-cyan-500/10 border-b border-cyan-500/30 flex justify-between items-center">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2 h-2 bg-emerald-400 animate-pulse"></span>
+        <div>
+          <h3 class="font-mono font-bold text-xs uppercase tracking-wider text-cyan-300">ctOS // AI_PROXY</h3>
+          <p class="font-mono text-[10px] text-slate-400">ENCRYPTED LINK ESTABLISHED</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1">
+        <button id="ai-chat-reset" type="button" class="p-1.5 text-slate-400 hover:text-cyan-300 cursor-pointer" title="Новый диалог" aria-label="Очистить чат">
+          <i data-lucide="rotate-ccw" class="w-4 h-4 pointer-events-none"></i>
+        </button>
+        <button id="ai-chat-close" type="button" class="p-1.5 text-slate-400 hover:text-cyan-300 cursor-pointer" aria-label="Закрыть чат">
+          <i data-lucide="x" class="w-4 h-4 pointer-events-none"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="ai-chat-messages" class="p-4 h-80 overflow-y-auto flex flex-col gap-3 font-sans"></div>
+
+    <div id="ai-quick-prompts" class="px-3 py-2 border-t border-cyan-500/20 flex flex-wrap gap-1.5 bg-[#05080d]">
+      <button type="button" data-prompt="Расскажи о проектах на Android и Flutter" class="quick-prompt font-mono text-[11px] px-2.5 py-1 border border-cyan-500/35 text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 cursor-pointer">Android/Flutter</button>
+      <button type="button" data-prompt="Что за проект HelpDesk на C#?" class="quick-prompt font-mono text-[11px] px-2.5 py-1 border border-cyan-500/35 text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 cursor-pointer">HelpDesk C#</button>
+      <button type="button" data-prompt="Готов ли Ярослав к стажировке?" class="quick-prompt font-mono text-[11px] px-2.5 py-1 border border-cyan-500/35 text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 cursor-pointer">Стажировка</button>
+    </div>
+
+    <div class="p-3 border-t border-cyan-500/25 bg-[#05080d]">
+      <form id="ai-chat-form" class="flex gap-2 items-center">
+        <input type="text" id="ai-chat-input" maxlength="500" placeholder="> Введите запрос..." class="w-full bg-[#0b1320] text-slate-100 border border-cyan-500/30 px-3 py-2 text-sm font-mono focus:outline-none focus:border-cyan-400" autocomplete="off">
+        <button type="submit" id="ai-chat-submit" class="px-3 py-2 bg-cyan-400 hover:bg-cyan-300 disabled:opacity-50 text-slate-950 font-mono text-xs font-bold shrink-0 cursor-pointer" aria-label="Отправить">
+          <i data-lucide="send" class="w-4 h-4 pointer-events-none"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

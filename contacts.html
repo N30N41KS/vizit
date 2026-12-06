@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ctOS // Связь и терминал — N30N41KS</title>
+  <meta name="description" content="Связаться с Ярославом Зябловым (N30N41KS): Telegram, GitHub, Email и интерактивный ctOS-терминал.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2305070b'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%2300e5ff' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2300e5ff' font-family='monospace' font-weight='bold' font-size='22'%3EctOS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Tektur:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Tektur', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="./ctos.css">
+  <script src="https://unpkg.com/lucide@1.88.0/dist/umd/lucide.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body class="min-h-screen font-sans relative">
+
+  <canvas id="space-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+  <div class="ctos-scanlines" aria-hidden="true"></div>
+
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- ctOS Top Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-cyan-500/20 bg-[#05070b]/85 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <a href="./index.html" class="flex items-center gap-2.5 font-mono text-sm font-bold tracking-wider text-white">
+          <span class="px-2 py-0.5 bg-cyan-400 text-slate-950 font-extrabold">ctOS</span>
+          <span class="hidden sm:inline text-cyan-400/90">// N30N41KS</span>
+        </a>
+
+        <nav class="flex items-center gap-1 sm:gap-2" aria-label="Навигация по страницам">
+          <a href="./index.html" class="ctos-nav-link"><span class="hidden sm:inline">01 // </span>Профиль</a>
+          <a href="./projects.html" class="ctos-nav-link"><span class="hidden sm:inline">02 // </span>Проекты<span class="hidden sm:inline"> [10]</span></a>
+          <a href="./contacts.html" class="ctos-nav-link active"><span class="hidden sm:inline">03 // </span>Связь</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
+
+      <!-- Contact Channels -->
+      <section class="ctos-panel ctos-grid p-6 sm:p-8">
+        <div class="font-mono text-xs uppercase tracking-widest text-cyan-400 mb-2">
+          COMMS // ESTABLISH_ENCRYPTED_LINK
+        </div>
+        <h1 class="font-display text-2xl sm:text-4xl font-extrabold uppercase text-white">
+          Связаться со мной
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">
+          Открыт к предложениям по стажировке, проектам, разработке под Android, C#, Python-ботам и вебу. Выберите удобный канал связи или воспользуйтесь терминалом ниже.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+          <a href="https://t.me/N30N41Kz" target="_blank" rel="noopener noreferrer" class="ctos-panel ctos-brackets p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs text-cyan-400 mb-3">
+                <span>CHANNEL_01</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </div>
+              <h2 class="font-display text-base font-bold text-white">Telegram</h2>
+              <p class="font-mono text-xs text-slate-400 mt-1">@N30N41Kz</p>
+            </div>
+            <span class="mt-4 font-mono text-[11px] uppercase text-cyan-400">Открыть чат →</span>
+          </a>
+
+          <a href="https://github.com/N30N41KS" target="_blank" rel="noopener noreferrer" class="ctos-panel ctos-brackets p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs text-cyan-400 mb-3">
+                <span>CHANNEL_02</span>
+                <i data-lucide="git-branch" class="w-4 h-4"></i>
+              </div>
+              <h2 class="font-display text-base font-bold text-white">GitHub</h2>
+              <p class="font-mono text-xs text-slate-400 mt-1">github.com/N30N41KS</p>
+            </div>
+            <span class="mt-4 font-mono text-[11px] uppercase text-cyan-400">Все репозитории →</span>
+          </a>
+
+          <button type="button" data-user="zya1901" data-domain="yandex.ru" data-mailto="true" class="copy-email-trigger ctos-panel ctos-brackets p-5 flex flex-col justify-between text-left cursor-pointer">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs text-cyan-400 mb-3">
+                <span>CHANNEL_03</span>
+                <i data-lucide="mail" class="w-4 h-4"></i>
+              </div>
+              <h2 class="font-display text-base font-bold text-white">Email</h2>
+              <p class="copy-email-label font-mono text-xs text-slate-400 mt-1">Скопировать и написать</p>
+            </div>
+            <span class="mt-4 font-mono text-[11px] uppercase text-cyan-400">Отправить сигнал →</span>
+          </button>
+
+          <a href="https://t.me/CPPKHELP_BOT" target="_blank" rel="noopener noreferrer" class="ctos-panel ctos-brackets p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs text-emerald-400 mb-3">
+                <span>CHANNEL_04</span>
+                <i data-lucide="bot" class="w-4 h-4"></i>
+              </div>
+              <h2 class="font-display text-base font-bold text-white">Live Bot Demo</h2>
+              <p class="font-mono text-xs text-slate-400 mt-1">@CPPKHELP_BOT</p>
+            </div>
+            <span class="mt-4 font-mono text-[11px] uppercase text-emerald-400">Запустить бота →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Interactive ctOS_SHELL Terminal -->
+      <section class="ctos-panel p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cyan-500/20 pb-3 mb-4 font-mono text-xs">
+          <div class="flex items-center gap-2 text-cyan-400 font-semibold">
+            <i data-lucide="terminal" class="w-4 h-4"></i>
+            <span>ctOS_SHELL // INTERACTIVE_CONSOLE</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-cmd="help" class="terminal-chip px-2 py-0.5 border border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/15 cursor-pointer">help</button>
+            <button type="button" data-cmd="whoami" class="terminal-chip px-2 py-0.5 border border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/15 cursor-pointer">whoami</button>
+            <button type="button" data-cmd="skills" class="terminal-chip px-2 py-0.5 border border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/15 cursor-pointer">skills</button>
+            <button type="button" data-cmd="projects" class="terminal-chip px-2 py-0.5 border border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/15 cursor-pointer">projects</button>
+            <button type="button" data-cmd="contact" class="terminal-chip px-2 py-0.5 border border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/15 cursor-pointer">contact</button>
+            <button type="button" data-cmd="clear" class="terminal-chip px-2 py-0.5 border border-amber-500/30 text-amber-300 hover:bg-amber-500/15 cursor-pointer">clear</button>
+          </div>
+        </div>
+
+        <div id="ctos-terminal-out" class="h-56 overflow-y-auto bg-[#04070c] border border-cyan-500/20 p-4 font-mono text-xs sm:text-sm space-y-1.5 mb-3">
+          <div class="text-cyan-400">ctOS_SHELL v2.04 [CONNECTED TO N30N41KS]</div>
+          <div class="text-slate-400">Введите "help" или нажмите кнопку команды выше.</div>
+        </div>
+
+        <form id="ctos-terminal-form" class="flex items-center gap-2 font-mono">
+          <span class="text-cyan-400 text-sm shrink-0">root@ctos:~$</span>
+          <input type="text" id="ctos-terminal-input" placeholder="help" class="w-full bg-[#04070c] border border-cyan-500/30 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-cyan-400" autocomplete="off">
+          <button type="submit" class="ctos-btn shrink-0">RUN</button>
+        </form>
+      </section>
+
+    </main>
+
+    <footer class="border-t border-cyan-500/15 py-6 text-center font-mono text-xs text-slate-500">
+      <p>ctOS_PORTFOLIO // © <span id="year"></span> Зяблов Ярослав (N30N41KS)</p>
+    </footer>
+  </div>
+
+  <!-- DedSec AI Proxy Floating Button & Window -->
+  <button id="ai-chat-toggle" type="button" class="fixed bottom-6 right-6 px-4 py-3.5 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-mono text-xs font-bold uppercase tracking-wider shadow-[0_0_24px_rgba(0,229,255,0.45)] flex items-center gap-2 z-50 cursor-pointer" style="clip-path: polygon(0 8px, 8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);" aria-label="Открыть чат с ИИ">
+    <i data-lucide="terminal-square" class="w-4 h-4 pointer-events-none"></i>
+    <span class="hidden sm:inline">AI_PROXY</span>
+  </button>
+
+  <div id="ai-chat-window" role="dialog" aria-label="ctOS AI Помощник" class="fixed bottom-24 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 border border-cyan-500/50 bg-[#070b12]/95 backdrop-blur-xl shadow-[0_0_40px_rgba(0,229,255,0.2)] flex-col hidden z-50 overflow-hidden">
+    <div class="px-4 py-3 bg-cyan-500/10 border-b border-cyan-500/30 flex justify-between items-center">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2 h-2 bg-emerald-400 animate-pulse"></span>
+        <div>
+          <h3 class="font-mono font-bold text-xs uppercase tracking-wider text-cyan-300">ctOS // AI_PROXY</h3>
+          <p class="font-mono text-[10px] text-slate-400">ENCRYPTED LINK ESTABLISHED</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1">
+        <button id="ai-chat-reset" type="button" class="p-1.5 text-slate-400 hover:text-cyan-300 cursor-pointer" title="Новый диалог" aria-label="Очистить чат">
+          <i data-lucide="rotate-ccw" class="w-4 h-4 pointer-events-none"></i>
+        </button>
+        <button id="ai-chat-close" type="button" class="p-1.5 text-slate-400 hover:text-cyan-300 cursor-pointer" aria-label="Закрыть чат">
+          <i data-lucide="x" class="w-4 h-4 pointer-events-none"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="ai-chat-messages" class="p-4 h-80 overflow-y-auto flex flex-col gap-3 font-sans"></div>
+
+    <div id="ai-quick-prompts" class="px-3 py-2 border-t border-cyan-500/20 flex flex-wrap gap-1.5 bg-[#05080d]">
+      <button type="button" data-prompt="Расскажи о проектах на Android и Flutter" class="quick-prompt font-mono text-[11px] px-2.5 py-1 border border-cyan-500/35 text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 cursor-pointer">Android/Flutter</button>
+      <button type="button" data-prompt="Что за проект HelpDesk на C#?" class="quick-prompt font-mono text-[11px] px-2.5 py-1 border border-cyan-500/35 text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 cursor-pointer">HelpDesk C#</button>
+      <button type="button" data-prompt="Готов ли Ярослав к стажировке?" class="quick-prompt font-mono text-[11px] px-2.5 py-1 border border-cyan-500/35 text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 cursor-pointer">Стажировка</button>
+    </div>
+
+    <div class="p-3 border-t border-cyan-500/25 bg-[#05080d]">
+      <form id="ai-chat-form" class="flex gap-2 items-center">
+        <input type="text" id="ai-chat-input" maxlength="500" placeholder="> Введите запрос..." class="w-full bg-[#0b1320] text-slate-100 border border-cyan-500/30 px-3 py-2 text-sm font-mono focus:outline-none focus:border-cyan-400" autocomplete="off">
+        <button type="submit" id="ai-chat-submit" class="px-3 py-2 bg-cyan-400 hover:bg-cyan-300 disabled:opacity-50 text-slate-950 font-mono text-xs font-bold shrink-0 cursor-pointer" aria-label="Отправить">
+          <i data-lucide="send" class="w-4 h-4 pointer-events-none"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

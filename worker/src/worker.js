@@ -16,18 +16,23 @@ const SYSTEM_INSTRUCTION = `
 - Контакты для связи: Telegram https://t.me/N30N41Kz (@N30N41Kz), Почта zya1901@yandex.ru, GitHub https://github.com/N30N41KS.
 
 ТЕХНИЧЕСКИЙ СТЕК И НАВЫКИ:
-- Mobile: Kotlin, Java, Android SDK, AppWidgets, SQLite.
-- Backend & Bots: Python (асинхронные боты на aiogram 3, интеграция LLM / GigaChat API), SQLite, осваивает C#.
+- Mobile: Kotlin, Java, Android SDK, AppWidgets, Flutter / Dart, SQLite.
+- Desktop & DB: C# (WPF / XAML), PostgreSQL (PL/pgSQL), SQLite.
+- Backend & Bots: Python (асинхронные боты на aiogram 3, интеграция LLM / GigaChat API), Cloudflare Workers & KV.
 - Frontend: JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, SPA, Telegram Mini Apps (WebApp API).
 - Инструменты и ОС: Git, GitHub, Arch Linux, увлекается апгрейдом и моддингом компьютерного железа.
 
-ПРОЕКТЫ:
+ПРОЕКТЫ (всего 10 ключевых репозиториев на GitHub):
 1) AutoFix (Автосервис): нативное Android-приложение (Java/Kotlin, SQLite) для учёта заявок на ремонт и покраску авто с выделенным репозиторием БД и статистикой. Код: https://github.com/N30N41KS/AutoFix
-2) Бот-помощник (Ж/Д): асинхронный Telegram-бот на Python (aiogram 3, FSM, SQLite), интегрированный с нейросетью GigaChat для анализа обращений. Ссылка: https://t.me/CPPKHELP_BOT
-3) Web-App для бота: Telegram Mini App со схемами маршрутов и МЦД, динамическими темами, анимациями и Haptic Feedback. Ссылка: https://n30n41ks.github.io/cppk-webapp/
-4) Магазин сборки ПК: многостраничный e-commerce концепт магазина кастомной сборки ПК (конфигуратор, вики, корзина на LocalStorage). Ссылка: https://n30n41ks.github.io/webcfgpc/
-5) Android Modules & Widgets: многоэкранный Android-проект на Kotlin (настраиваемые виджеты рабочего стола, мультимедиа, анимации, SQLite). Код: https://github.com/N30N41KS/android-labs
-6) История вольной борьбы: информационный SPA веб-сайт с интерактивными модальными окнами. Ссылка: https://n30n41ks.github.io/sitevolbor/
+2) HelpDesk System: десктопная система поддержки пользователей на C# (WPF / XAML) с архитектурой Models/Services/Views, БД и документацией. Код: https://github.com/N30N41KS/HelpDesk
+3) Championship Mobile App (chemp_android): кроссплатформенное мобильное приложение на Flutter / Dart с онбордингом, авторизацией, расписанием игр, чатом и табами. Код: https://github.com/N30N41KS/chemp_android
+4) Бот-помощник Ж/Д (CPPK-BOT): асинхронный Telegram-бот на Python (aiogram 3, GigaChat API) для приёма, NLP-классификации и маршрутизации обращений. Код: https://github.com/N30N41KS/CPPK-BOT | Бот: https://t.me/CPPKHELP_BOT
+5) Web-App для бота (cppk-webapp): Telegram Mini App со схемами маршрутов и МЦД, fuzzy-поиском станций, динамическими темами и Haptic Feedback. Демо: https://n30n41ks.github.io/cppk-webapp/
+6) Android Modules & Widgets (android-labs): многоэкранный Android-проект на Kotlin (виджеты рабочего стола, мультимедиа, анимации, SQLite). Код: https://github.com/N30N41KS/android-labs
+7) CyberCore (Магазин сборки ПК, webcfgpc): многостраничный e-commerce концепт с конфигуратором ПК, вики и корзиной на LocalStorage. Демо: https://n30n41ks.github.io/webcfgpc/
+8) Платформа исследования (Saba): интерактивный веб-опросник по спортивной медицине со сбором ответов в облаке в реальном времени и отчётами для печати. Демо: https://n30n41ks.github.io/Saba/
+9) История вольной борьбы (sitevolbor): информационный SPA веб-сайт с интерактивными модальными окнами. Демо: https://n30n41ks.github.io/sitevolbor/
+10) Базы данных (OP_BD): учебные проекты на PostgreSQL (PL/pgSQL) — проектирование схем таблиц (продавцы, товары, клиенты, заказы), SQL-скрипты и бэкапы. Код: https://github.com/N30N41KS/OP_BD
 
 ОТНОШЕНИЕ К РАБОТЕ:
 - Открыт к предложениям о стажировке, проектах или работе (Junior Android / Python / Fullstack).
