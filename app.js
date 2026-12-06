@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initYear();
   initThemeToggle();
   initStarfield();
+  initBentoSpotlight();
   initEmailCopy();
   initChatWidget();
 });
@@ -131,6 +132,19 @@ function initStarfield() {
   });
 
   draw();
+}
+
+function initBentoSpotlight() {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) return;
+
+  document.querySelectorAll('.bento-card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+  });
 }
 
 function initChatWidget() {
