@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Стек и опыт — Ярослав Зяблов (N30N41KS)</title>
+  <meta name="description" content="Технологический стек, образование и рабочий процесс Ярослава Зяблова (N30N41KS): Kotlin, Flutter, Python, C#, PostgreSQL и Arch Linux.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050508'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23a855f7' font-family='sans-serif' font-weight='800' font-size='26'%3EN.%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://unpkg.com/lucide@1.88.0/dist/umd/lucide.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body class="min-h-screen font-sans relative">
+
+  <canvas id="space-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+  <div class="ambient-halo" aria-hidden="true"></div>
+
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- Floating Pill Navigation -->
+    <header class="sticky top-0 z-40 px-3 sm:px-6 pt-4">
+      <div class="max-w-5xl mx-auto rounded-full bg-[#090a10]/75 backdrop-blur-xl border border-white/10 px-3.5 sm:px-6 h-14 flex items-center justify-between gap-2 shadow-2xl shadow-black/50">
+        <a href="./index.html" class="flex items-center gap-2 text-sm font-display font-bold tracking-tight text-white shrink-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+          <span class="hidden sm:inline">N30N41KS</span>
+          <span class="sm:hidden">N.</span>
+        </a>
+
+        <nav class="flex items-center gap-1" aria-label="Навигация">
+          <a href="./index.html" class="nav-pill">Обзор</a>
+          <a href="./projects.html" class="nav-pill">Проекты</a>
+          <a href="./stack.html" class="nav-pill active">Стек</a>
+          <a href="./contacts.html" class="nav-pill">Связь</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-14">
+
+      <section class="max-w-2xl space-y-4">
+        <div class="eyebrow-pill">Capabilities &amp; Environment</div>
+        <h1 class="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-white">
+          Стек и среда
+        </h1>
+        <p class="text-base text-slate-400 leading-relaxed">
+          Технологии, которые использую в учебных и пет-проектах, плюс система, на которой всё это собирается.
+        </p>
+      </section>
+
+      <!-- Stack Bento Grid -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Mobile -->
+        <article class="glass-card p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs text-violet-300">01 // MOBILE</span>
+            <i data-lucide="smartphone" class="w-5 h-5 text-violet-300"></i>
+          </div>
+          <h2 class="font-display text-2xl font-bold text-white">Мобильная разработка</h2>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Разработка нативных приложений под Android и кроссплатформенных интерфейсов с локальной базой и виджетами.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1 text-xs">
+            <span class="px-3 py-1.5 rounded-full bg-violet-500/10 border border-violet-400/20 text-violet-200">Kotlin</span>
+            <span class="px-3 py-1.5 rounded-full bg-violet-500/10 border border-violet-400/20 text-violet-200">Java</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-slate-300">Android SDK</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-slate-300">AppWidgets</span>
+            <span class="px-3 py-1.5 rounded-full bg-violet-500/10 border border-violet-400/20 text-violet-200">Flutter / Dart</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-slate-300">SQLite</span>
+          </div>
+        </article>
+
+        <!-- Backend & Bots -->
+        <article class="glass-card p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs text-indigo-300">02 // BACKEND &amp; AI</span>
+            <i data-lucide="cpu" class="w-5 h-5 text-indigo-300"></i>
+          </div>
+          <h2 class="font-display text-2xl font-bold text-white">Боты и серверная часть</h2>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Асинхронные Telegram-боты, подключение языковых моделей, serverless-прокси на Edge и работа с API.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1 text-xs">
+            <span class="px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-400/20 text-indigo-200">Python</span>
+            <span class="px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-400/20 text-indigo-200">aiogram 3</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-slate-300">GigaChat / OpenRouter API</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-slate-300">Cloudflare Workers &amp; KV</span>
+          </div>
+        </article>
+
+        <!-- Desktop & DB -->
+        <article class="glass-card p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs text-sky-300">03 // DESKTOP &amp; DATA</span>
+            <i data-lucide="database" class="w-5 h-5 text-sky-300"></i>
+          </div>
+          <h2 class="font-display text-2xl font-bold text-white">Десктоп и базы данных</h2>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Десктопные приложения на C# с разделением слоёв и проектирование реляционных баз данных на PostgreSQL.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1 text-xs">
+            <span class="px-3 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/20 text-sky-200">C# (WPF / XAML)</span>
+            <span class="px-3 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/20 text-sky-200">PostgreSQL</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-slate-300">PL/pgSQL</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-slate-300">SQLite</span>
+          </div>
+        </article>
+
+        <!-- Frontend -->
+        <article class="glass-card p-8 space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs text-fuchsia-300">04 // WEB &amp; MINI APPS</span>
+            <i data-lucide="layout-grid" class="w-5 h-5 text-fuchsia-300"></i>
+          </div>
+          <h2 class="font-display text-2xl font-bold text-white">Веб-интерфейсы</h2>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Адаптивная вёрстка, клиентская логика на ES6+, Canvas-анимации и веб-приложения внутри Telegram.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1 text-xs">
+            <span class="px-3 py-1.5 rounded-full bg-fuchsia-500/10 border border-fuchsia-400/20 text-fuchsia-200">JavaScript (ES6+)</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-slate-300">HTML5 / CSS3</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-slate-300">Tailwind CSS</span>
+            <span class="px-3 py-1.5 rounded-full bg-fuchsia-500/10 border border-fuchsia-400/20 text-fuchsia-200">Telegram WebApp API</span>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Education & Linux / Hardware Bento -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-card p-7 space-y-2.5">
+          <div class="font-mono text-xs text-slate-400 uppercase tracking-wider">Образование</div>
+          <div class="font-display text-xl font-bold text-white">КАИТ №20</div>
+          <p class="text-sm text-slate-400">
+            2-й курс · «Информационные системы и программирование» (ИСП), Москва.
+          </p>
+        </div>
+
+        <div class="glass-card p-7 space-y-2.5">
+          <div class="font-mono text-xs text-slate-400 uppercase tracking-wider">Система и среда</div>
+          <div class="font-display text-xl font-bold text-white">Arch Linux &amp; Git</div>
+          <p class="text-sm text-slate-400">
+            Ежедневная работа в Arch Linux, настройка окружения, Git и апгрейд компьютерного железа.
+          </p>
+        </div>
+
+        <div class="glass-card p-7 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="font-mono text-xs text-emerald-400 uppercase tracking-wider">Статус</div>
+            <div class="font-display text-xl font-bold text-white">Открыт к стажировке</div>
+          </div>
+          <a href="./contacts.html" class="inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-violet-300 transition-colors">
+            <span>Обсудить предложение</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 border-t border-white/[0.07] text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <div>© <span id="year">2026</span> Ярослав Зяблов (N30N41KS) · Москва</div>
+      <div class="flex items-center gap-5">
+        <a href="https://github.com/N30N41KS" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+        <a href="https://t.me/N30N41Kz" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Telegram</a>
+        <a href="./projects.html" class="hover:text-white transition-colors">Проекты</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Floating AI Widget -->
+  <div id="ai-chat-widget" class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50">
+    <button
+      id="ai-chat-toggle"
+      type="button"
+      class="flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#0e101a]/90 backdrop-blur-xl border border-white/15 text-white shadow-2xl shadow-violet-950/40 hover:border-violet-400/60 hover:-translate-y-0.5 transition-all"
+      aria-label="Открыть чат с AI-ассистентом"
+    >
+      <span class="w-2 h-2 rounded-full bg-violet-400 animate-pulse"></span>
+      <span class="text-sm font-medium">AI-ассистент</span>
+    </button>
+
+    <div
+      id="ai-chat-window"
+      role="dialog"
+      aria-label="AI-ассистент Ярослава"
+      class="hidden fixed bottom-20 left-4 right-4 sm:left-auto sm:right-7 sm:w-[390px] h-[510px] max-h-[76vh] flex-col rounded-3xl bg-[#0a0b12]/95 backdrop-blur-2xl border border-white/15 shadow-2xl shadow-black/80 overflow-hidden"
+    >
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span class="font-display font-bold text-sm text-white">AI-ассистент</span>
+          <span class="text-[11px] font-mono text-slate-500">N30N41KS</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <button id="ai-chat-reset" type="button" class="p-1.5 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors" title="Очистить диалог" aria-label="Очистить диалог">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          </button>
+          <button id="ai-chat-close" type="button" class="p-1.5 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors" title="Закрыть" aria-label="Закрыть чат">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="ai-chat-messages" class="flex-1 p-4 overflow-y-auto flex flex-col gap-3 text-sm"></div>
+
+      <form id="ai-chat-form" class="p-3.5 border-t border-white/10 flex gap-2 bg-white/[0.02]">
+        <input
+          type="text"
+          id="ai-chat-input"
+          placeholder="Задай вопрос..."
+          autocomplete="off"
+          required
+          maxlength="500"
+          class="flex-1 px-4 py-2 rounded-full bg-white/[0.05] border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-400"
+        >
+        <button
+          id="ai-chat-submit"
+          type="submit"
+          class="w-10 h-10 rounded-full bg-white text-slate-950 flex items-center justify-center hover:bg-violet-100 transition-colors shrink-0 disabled:opacity-50"
+          aria-label="Отправить"
+        >
+          <i data-lucide="arrow-up" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

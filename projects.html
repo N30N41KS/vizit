@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ctOS // База проектов (10 узлов) — N30N41KS</title>
-  <meta name="description" content="Полный список проектов Ярослава Зяблова (N30N41KS): Android (Kotlin/Java), Flutter, C# WPF, Python боты, PostgreSQL и веб-приложения.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2305070b'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%2300e5ff' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2300e5ff' font-family='monospace' font-weight='bold' font-size='22'%3EctOS%3C/text%3E%3C/svg%3E">
+  <title>Проекты (9) — Ярослав Зяблов (N30N41KS)</title>
+  <meta name="description" content="Все 9 проектов Ярослава Зяблова на GitHub: AutoFix, HelpDesk, chemp_android, CPPK-BOT, cppk-webapp, android-labs, webcfgpc, sitevolbor и OP_BD.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050508'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23a855f7' font-family='sans-serif' font-weight='800' font-size='26'%3EN.%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Tektur:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -16,384 +16,392 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Tektur', 'Inter', 'system-ui', 'sans-serif'],
+            display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
             mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
           },
         },
       },
     };
   </script>
-  <link rel="stylesheet" href="./ctos.css">
+  <link rel="stylesheet" href="./styles.css">
   <script src="https://unpkg.com/lucide@1.88.0/dist/umd/lucide.min.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body class="min-h-screen font-sans relative">
 
   <canvas id="space-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
-  <div class="ctos-scanlines" aria-hidden="true"></div>
+  <div class="ambient-halo" aria-hidden="true"></div>
 
   <div class="relative z-10 flex flex-col min-h-screen">
 
-    <!-- ctOS Top Navigation Bar -->
-    <header class="sticky top-0 z-40 border-b border-cyan-500/20 bg-[#05070b]/85 backdrop-blur-md">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <a href="./index.html" class="flex items-center gap-2.5 font-mono text-sm font-bold tracking-wider text-white">
-          <span class="px-2 py-0.5 bg-cyan-400 text-slate-950 font-extrabold">ctOS</span>
-          <span class="hidden sm:inline text-cyan-400/90">// N30N41KS</span>
+    <!-- Floating Pill Navigation -->
+    <header class="sticky top-0 z-40 px-3 sm:px-6 pt-4">
+      <div class="max-w-5xl mx-auto rounded-full bg-[#090a10]/75 backdrop-blur-xl border border-white/10 px-3.5 sm:px-6 h-14 flex items-center justify-between gap-2 shadow-2xl shadow-black/50">
+        <a href="./index.html" class="flex items-center gap-2 text-sm font-display font-bold tracking-tight text-white shrink-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+          <span class="hidden sm:inline">N30N41KS</span>
+          <span class="sm:hidden">N.</span>
         </a>
 
-        <nav class="flex items-center gap-1 sm:gap-2" aria-label="Навигация по страницам">
-          <a href="./index.html" class="ctos-nav-link"><span class="hidden sm:inline">01 // </span>Профиль</a>
-          <a href="./projects.html" class="ctos-nav-link active"><span class="hidden sm:inline">02 // </span>Проекты<span class="hidden sm:inline"> [10]</span></a>
-          <a href="./contacts.html" class="ctos-nav-link"><span class="hidden sm:inline">03 // </span>Связь</a>
+        <nav class="flex items-center gap-1" aria-label="Навигация">
+          <a href="./index.html" class="nav-pill">Обзор</a>
+          <a href="./projects.html" class="nav-pill active">Проекты</a>
+          <a href="./stack.html" class="nav-pill">Стек</a>
+          <a href="./contacts.html" class="nav-pill">Связь</a>
         </nav>
       </div>
     </header>
 
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-10">
 
-      <!-- Header + Interactive Filters -->
-      <section class="ctos-panel ctos-grid p-6 sm:p-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <div class="font-mono text-xs uppercase tracking-widest text-cyan-400 mb-2">
-              DATABASE // REPOSITORY_INDEX
-            </div>
-            <h1 class="font-display text-2xl sm:text-4xl font-extrabold uppercase text-white">
-              Все проекты
+      <!-- Page Header + Filter Pills -->
+      <section class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-3">
+            <div class="eyebrow-pill">GitHub · 9 Repositories</div>
+            <h1 class="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-white">
+              Проекты
             </h1>
-            <p class="mt-2 text-sm text-slate-300 max-w-2xl">
-              Полный реестр репозиториев и веб-приложений с GitHub <span class="font-mono text-cyan-400">N30N41KS</span>: от нативного Android и Flutter до десктопа на C#, Telegram-ботов и SQL-баз.
-            </p>
           </div>
-          <div class="font-mono text-xs border border-cyan-500/30 bg-[#060a11] px-4 py-2.5 text-slate-300 shrink-0">
-            ACTIVE_NODES: <span id="visible-nodes-count" class="text-cyan-400 font-bold">10</span> / 10
+          <div class="text-sm text-slate-400 font-mono">
+            Показано: <span id="visible-projects-count" class="text-white font-semibold">9</span> / 9
           </div>
         </div>
 
-        <div class="mt-6 pt-5 border-t border-cyan-500/20 flex flex-wrap gap-2" role="group" aria-label="Фильтр проектов">
-          <button type="button" data-filter="all" class="ctos-filter-btn active">ALL [10]</button>
-          <button type="button" data-filter="mobile" class="ctos-filter-btn">MOBILE // ANDROID &amp; FLUTTER [3]</button>
-          <button type="button" data-filter="bots" class="ctos-filter-btn">PYTHON &amp; TG [2]</button>
-          <button type="button" data-filter="desktop" class="ctos-filter-btn">C# &amp; SQL [2]</button>
-          <button type="button" data-filter="web" class="ctos-filter-btn">WEB &amp; SPA [3]</button>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="filter-pill active" data-filter="all">Все (9)</button>
+          <button type="button" class="filter-pill" data-filter="mobile">Mobile (3)</button>
+          <button type="button" class="filter-pill" data-filter="bots">Python &amp; TG (2)</button>
+          <button type="button" class="filter-pill" data-filter="desktop">C# &amp; SQL (2)</button>
+          <button type="button" class="filter-pill" data-filter="web">Web (2)</button>
         </div>
       </section>
 
-      <!-- All 10 Real Projects -->
-      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- 9 Project Cards Grid (Airy 2-col layout) -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
 
         <!-- 01 AutoFix -->
-        <article class="project-node ctos-panel ctos-brackets p-6 flex flex-col justify-between" data-category="mobile">
-          <div>
-            <div class="flex items-center justify-between font-mono text-xs mb-3">
-              <span class="text-cyan-400">NODE_01 // MOBILE</span>
-              <span class="text-amber-400">JAVA / KOTLIN</span>
+        <article class="project-card glass-card glass-card-interactive p-7 sm:p-8 flex flex-col justify-between" data-category="mobile">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-violet-300">01 // ANDROID</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] border border-white/10 bg-white/[0.03] text-slate-300 font-mono">Java / Kotlin</span>
             </div>
-            <h2 class="font-display text-lg font-bold text-white mb-2">AutoFix (Автосервис)</h2>
-            <p class="text-sm text-slate-300 mb-5">
-              Нативное Android-приложение для учёта заявок на ремонт и покраску авто с выделенным репозиторием БД и статистикой.
+            <h2 class="font-display text-2xl font-bold text-white">AutoFix</h2>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Нативное Android-приложение для автосервиса: учёт заявок на ремонт и покраску, отслеживание статусов
+              работ и статистика через выделенный репозиторий SQLite.
             </p>
-          </div>
-          <div>
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-5">
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Android SDK</span>
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Java/Kotlin</span>
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">SQLite</span>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-xs text-slate-300">
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">Android SDK</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">SQLite</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">Gradle</span>
             </div>
-            <a href="https://github.com/N30N41KS/AutoFix" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-cyan-400 hover:underline inline-flex items-center gap-1.5">
-              Исходный код <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </div>
+          <div class="mt-7 pt-5 border-t border-white/[0.07]">
+            <a href="https://github.com/N30N41KS/AutoFix" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-violet-300 transition-colors">
+              <span>Открыть на GitHub</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
             </a>
           </div>
         </article>
 
-        <!-- 02 HelpDesk -->
-        <article class="project-node ctos-panel ctos-brackets p-6 flex flex-col justify-between" data-category="desktop">
-          <div>
-            <div class="flex items-center justify-between font-mono text-xs mb-3">
-              <span class="text-cyan-400">NODE_02 // DESKTOP</span>
-              <span class="text-amber-400">C# / WPF</span>
+        <!-- 02 chemp_android -->
+        <article class="project-card glass-card glass-card-interactive p-7 sm:p-8 flex flex-col justify-between" data-category="mobile">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-violet-300">02 // CROSS-PLATFORM</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] border border-white/10 bg-white/[0.03] text-slate-300 font-mono">Flutter / Dart</span>
             </div>
-            <h2 class="font-display text-lg font-bold text-white mb-2">HelpDesk System</h2>
-            <p class="text-sm text-slate-300 mb-5">
-              Десктопное приложение на C# (WPF / XAML) для службы поддержки: модели данных, сервисы, представления, БД и документация.
+            <h2 class="font-display text-2xl font-bold text-white">Championship App</h2>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Мобильное приложение чемпионата на Flutter: онбординг, авторизация, расписание матчей,
+              многовкладочная навигация и встроенный чат участников.
             </p>
-          </div>
-          <div>
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-5">
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">C#</span>
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">WPF / XAML</span>
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Database</span>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-xs text-slate-300">
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">Flutter</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">Dart</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">Mobile UI</span>
             </div>
-            <a href="https://github.com/N30N41KS/HelpDesk" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-cyan-400 hover:underline inline-flex items-center gap-1.5">
-              Исходный код <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </div>
+          <div class="mt-7 pt-5 border-t border-white/[0.07]">
+            <a href="https://github.com/N30N41KS/chemp_android" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-violet-300 transition-colors">
+              <span>Открыть на GitHub</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
             </a>
           </div>
         </article>
 
-        <!-- 03 chemp_android -->
-        <article class="project-node ctos-panel ctos-brackets p-6 flex flex-col justify-between" data-category="mobile">
-          <div>
-            <div class="flex items-center justify-between font-mono text-xs mb-3">
-              <span class="text-cyan-400">NODE_03 // CROSS-PLATFORM</span>
-              <span class="text-amber-400">FLUTTER / DART</span>
+        <!-- 03 android-labs -->
+        <article class="project-card glass-card glass-card-interactive p-7 sm:p-8 flex flex-col justify-between" data-category="mobile">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-violet-300">03 // ANDROID MODULES</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] border border-white/10 bg-white/[0.03] text-slate-300 font-mono">Kotlin</span>
             </div>
-            <h2 class="font-display text-lg font-bold text-white mb-2">Championship Mobile App</h2>
-            <p class="text-sm text-slate-300 mb-5">
-              Мобильное Flutter-приложение (Dart) для чемпионата: онбординг, авторизация, расписание матчей, встроенный чат и таб-навигация.
+            <h2 class="font-display text-2xl font-bold text-white">android-labs</h2>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Многоэкранный Android-проект на Kotlin: виджеты рабочего стола (AppWidgets), работа с аудио,
+              анимации интерфейсов и локальное хранение в SQLite.
             </p>
-          </div>
-          <div>
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-5">
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Flutter</span>
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Dart</span>
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Android</span>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-xs text-slate-300">
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">Kotlin</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">AppWidgets</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">SQLite</span>
             </div>
-            <a href="https://github.com/N30N41KS/chemp_android" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-cyan-400 hover:underline inline-flex items-center gap-1.5">
-              Исходный код <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </div>
+          <div class="mt-7 pt-5 border-t border-white/[0.07]">
+            <a href="https://github.com/N30N41KS/android-labs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-violet-300 transition-colors">
+              <span>Открыть на GitHub</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
             </a>
           </div>
         </article>
 
         <!-- 04 CPPK-BOT -->
-        <article class="project-node ctos-panel ctos-brackets p-6 flex flex-col justify-between" data-category="bots">
-          <div>
-            <div class="flex items-center justify-between font-mono text-xs mb-3">
-              <span class="text-cyan-400">NODE_04 // AI BOT</span>
-              <span class="text-amber-400">PYTHON / LLM</span>
+        <article class="project-card glass-card glass-card-interactive p-7 sm:p-8 flex flex-col justify-between" data-category="bots">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-indigo-300">04 // TELEGRAM BOT + AI</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] border border-white/10 bg-white/[0.03] text-slate-300 font-mono">Python</span>
             </div>
-            <h2 class="font-display text-lg font-bold text-white mb-2">CPPK-BOT (Помощник Ж/Д)</h2>
-            <p class="text-sm text-slate-300 mb-5">
-              Асинхронный Telegram-бот на aiogram 3: принимает обращения, классифицирует и приоритизирует их через GigaChat API.
+            <h2 class="font-display text-2xl font-bold text-white">CPPK-BOT</h2>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Асинхронный бот приёма обращений пассажиров ж/д на aiogram 3: интеграция GigaChat API для
+              NLP-классификации, маршрутизация и аналитика.
             </p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-xs text-slate-300">
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">aiogram 3</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">GigaChat API</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">Asyncio</span>
+            </div>
           </div>
-          <div>
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-5">
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Python</span>
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">aiogram 3</span>
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">GigaChat API</span>
-            </div>
-            <div class="flex items-center gap-4">
-              <a href="https://github.com/N30N41KS/CPPK-BOT" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-cyan-400 hover:underline inline-flex items-center gap-1">
-                Код <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              </a>
-              <a href="https://t.me/CPPKHELP_BOT" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-emerald-400 hover:underline inline-flex items-center gap-1">
-                Открыть бота <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              </a>
-            </div>
+          <div class="mt-7 pt-5 border-t border-white/[0.07] flex items-center gap-5 text-sm font-medium">
+            <a href="https://github.com/N30N41KS/CPPK-BOT" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-white hover:text-indigo-300 transition-colors">
+              <span>GitHub</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+            <a href="https://t.me/CPPKHELP_BOT" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-indigo-300 hover:text-white transition-colors">
+              <span>Запустить @CPPKHELP_BOT</span>
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            </a>
           </div>
         </article>
 
         <!-- 05 cppk-webapp -->
-        <article class="project-node ctos-panel ctos-brackets p-6 flex flex-col justify-between" data-category="bots">
-          <div>
-            <div class="flex items-center justify-between font-mono text-xs mb-3">
-              <span class="text-cyan-400">NODE_05 // MINI APP</span>
-              <span class="text-amber-400">TELEGRAM WEBAPP</span>
+        <article class="project-card glass-card glass-card-interactive p-7 sm:p-8 flex flex-col justify-between" data-category="bots">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-indigo-300">05 // TELEGRAM MINI APP</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] border border-white/10 bg-white/[0.03] text-slate-300 font-mono">WebApp API</span>
             </div>
-            <h2 class="font-display text-lg font-bold text-white mb-2">Web-App для бота ЦППК</h2>
-            <p class="text-sm text-slate-300 mb-5">
-              Telegram Mini App со схемами маршрутов и МЦД, fuzzy-поиском станций, динамическими темами и Haptic Feedback.
+            <h2 class="font-display text-2xl font-bold text-white">CPPK Web-App</h2>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Веб-интерфейс внутри Telegram: интерактивные схемы маршрутов и МЦД, fuzzy-поиск станций,
+              адаптация под тему мессенджера и тактильный отклик Haptic Feedback.
             </p>
-          </div>
-          <div>
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-5">
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Telegram API</span>
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">UX/UI</span>
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">JavaScript</span>
-            </div>
-            <div class="flex items-center gap-4">
-              <a href="https://n30n41ks.github.io/cppk-webapp/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-emerald-400 hover:underline inline-flex items-center gap-1">
-                Демо <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              </a>
-              <a href="https://github.com/N30N41KS/cppk-webapp" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-cyan-400 hover:underline inline-flex items-center gap-1">
-                Код <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              </a>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-xs text-slate-300">
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">JavaScript</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">Telegram SDK</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">Fuzzy Search</span>
             </div>
           </div>
-        </article>
-
-        <!-- 06 android-labs -->
-        <article class="project-node ctos-panel ctos-brackets p-6 flex flex-col justify-between" data-category="mobile">
-          <div>
-            <div class="flex items-center justify-between font-mono text-xs mb-3">
-              <span class="text-cyan-400">NODE_06 // MOBILE</span>
-              <span class="text-amber-400">KOTLIN</span>
-            </div>
-            <h2 class="font-display text-lg font-bold text-white mb-2">Android Modules &amp; Widgets</h2>
-            <p class="text-sm text-slate-300 mb-5">
-              Многоэкранный Android-проект на Kotlin: настраиваемые виджеты рабочего стола, работа с мультимедиа, анимациями и БД SQLite.
-            </p>
-          </div>
-          <div>
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-5">
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Kotlin</span>
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">AppWidgets</span>
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">SQLite</span>
-            </div>
-            <a href="https://github.com/N30N41KS/android-labs" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-cyan-400 hover:underline inline-flex items-center gap-1.5">
-              Исходный код <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          <div class="mt-7 pt-5 border-t border-white/[0.07] flex items-center gap-5 text-sm font-medium">
+            <a href="https://github.com/N30N41KS/cppk-webapp" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-white hover:text-indigo-300 transition-colors">
+              <span>GitHub</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+            <a href="https://n30n41ks.github.io/cppk-webapp/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-indigo-300 hover:text-white transition-colors">
+              <span>Live Demo</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
             </a>
           </div>
         </article>
 
-        <!-- 07 webcfgpc -->
-        <article class="project-node ctos-panel ctos-brackets p-6 flex flex-col justify-between" data-category="web">
-          <div>
-            <div class="flex items-center justify-between font-mono text-xs mb-3">
-              <span class="text-cyan-400">NODE_07 // WEB</span>
-              <span class="text-amber-400">E-COMMERCE</span>
+        <!-- 06 HelpDesk -->
+        <article class="project-card glass-card glass-card-interactive p-7 sm:p-8 flex flex-col justify-between" data-category="desktop">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-sky-300">06 // DESKTOP APP</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] border border-white/10 bg-white/[0.03] text-slate-300 font-mono">C# / WPF</span>
             </div>
-            <h2 class="font-display text-lg font-bold text-white mb-2">CyberCore (Магазин ПК)</h2>
-            <p class="text-sm text-slate-300 mb-5">
-              Многостраничный e-commerce концепт магазина кастомной сборки ПК: интерактивный конфигуратор, вики и корзина на LocalStorage.
+            <h2 class="font-display text-2xl font-bold text-white">HelpDesk System</h2>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Десктопная система технической поддержки пользователей на C# (WPF / XAML) со структурированной
+              архитектурой Models / Services / Views, локальной БД и документацией.
             </p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-xs text-slate-300">
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">C# / .NET</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">WPF / XAML</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">Database</span>
+            </div>
           </div>
-          <div>
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-5">
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">HTML/CSS</span>
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Vanilla JS</span>
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">LocalStorage</span>
-            </div>
-            <div class="flex items-center gap-4">
-              <a href="https://n30n41ks.github.io/webcfgpc/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-emerald-400 hover:underline inline-flex items-center gap-1">
-                Демо <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              </a>
-              <a href="https://github.com/N30N41KS/webcfgpc" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-cyan-400 hover:underline inline-flex items-center gap-1">
-                Код <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              </a>
-            </div>
+          <div class="mt-7 pt-5 border-t border-white/[0.07]">
+            <a href="https://github.com/N30N41KS/HelpDesk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-sky-300 transition-colors">
+              <span>Открыть на GitHub</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
           </div>
         </article>
 
-        <!-- 08 Saba -->
-        <article class="project-node ctos-panel ctos-brackets p-6 flex flex-col justify-between" data-category="web">
-          <div>
-            <div class="flex items-center justify-between font-mono text-xs mb-3">
-              <span class="text-cyan-400">NODE_08 // WEB APP</span>
-              <span class="text-amber-400">LIVE CLOUD</span>
+        <!-- 07 OP_BD -->
+        <article class="project-card glass-card glass-card-interactive p-7 sm:p-8 flex flex-col justify-between" data-category="desktop">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-sky-300">07 // DATABASES</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] border border-white/10 bg-white/[0.03] text-slate-300 font-mono">PostgreSQL</span>
             </div>
-            <h2 class="font-display text-lg font-bold text-white mb-2">Платформа исследования (Saba)</h2>
-            <p class="text-sm text-slate-300 mb-5">
-              Веб-система для спортивно-медицинского опроса гимнастов со сбором ответов в реальном времени через облачную синхронизацию и печатью отчётов.
+            <h2 class="font-display text-2xl font-bold text-white">PostgreSQL Labs (OP_BD)</h2>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Проектирование реляционных баз данных на PostgreSQL (PL/pgSQL): нормализованные таблицы
+              (продавцы, товары, клиенты, заказы), SQL-скрипты и резервные дампы.
             </p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-xs text-slate-300">
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">PostgreSQL</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">PL/pgSQL</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">Schema Design</span>
+            </div>
           </div>
-          <div>
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-5">
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">HTML5</span>
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Tailwind CSS</span>
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">Cloud Sync</span>
+          <div class="mt-7 pt-5 border-t border-white/[0.07]">
+            <a href="https://github.com/N30N41KS/OP_BD" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-sky-300 transition-colors">
+              <span>Открыть на GitHub</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 08 CyberCore -->
+        <article class="project-card glass-card glass-card-interactive p-7 sm:p-8 flex flex-col justify-between" data-category="web">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-fuchsia-300">08 // E-COMMERCE WEB</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] border border-white/10 bg-white/[0.03] text-slate-300 font-mono">HTML / CSS / JS</span>
             </div>
-            <div class="flex items-center gap-4">
-              <a href="https://n30n41ks.github.io/Saba/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-emerald-400 hover:underline inline-flex items-center gap-1">
-                Демо <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              </a>
-              <a href="https://github.com/N30N41KS/Saba" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-cyan-400 hover:underline inline-flex items-center gap-1">
-                Код <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              </a>
+            <h2 class="font-display text-2xl font-bold text-white">CyberCore Configurator</h2>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Многостраничный веб-концепт компьютерного магазина с интерактивным конфигуратором сборок,
+              каталогом комплектующих, вики и корзиной на LocalStorage.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-xs text-slate-300">
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">JavaScript</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">LocalStorage</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.07]">UI/UX</span>
             </div>
+          </div>
+          <div class="mt-7 pt-5 border-t border-white/[0.07] flex items-center gap-5 text-sm font-medium">
+            <a href="https://github.com/N30N41KS/webcfgpc" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-white hover:text-fuchsia-300 transition-colors">
+              <span>GitHub</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+            <a href="https://n30n41ks.github.io/webcfgpc/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-fuchsia-300 hover:text-white transition-colors">
+              <span>Live Demo</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
           </div>
         </article>
 
         <!-- 09 sitevolbor -->
-        <article class="project-node ctos-panel ctos-brackets p-6 flex flex-col justify-between" data-category="web">
-          <div>
-            <div class="flex items-center justify-between font-mono text-xs mb-3">
-              <span class="text-cyan-400">NODE_09 // SPA</span>
-              <span class="text-amber-400">FRONTEND</span>
+        <article class="project-card glass-card glass-card-interactive p-7 sm:p-8 flex flex-col justify-between md:col-span-2" data-category="web">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-3 max-w-2xl">
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-xs text-fuchsia-300">09 // EDITORIAL SPA</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] border border-white/10 bg-white/[0.03] text-slate-300 font-mono">HTML / CSS / JS</span>
+              </div>
+              <h2 class="font-display text-2xl font-bold text-white">История вольной борьбы (sitevolbor)</h2>
+              <p class="text-sm text-slate-400 leading-relaxed">
+                Информационный одностраничный сайт с интерактивными модальными окнами, хронологией развития спорта и подборкой легендарных борцов.
+              </p>
             </div>
-            <h2 class="font-display text-lg font-bold text-white mb-2">История вольной борьбы</h2>
-            <p class="text-sm text-slate-300 mb-5">
-              Информационный SPA веб-сайт об истории вольной борьбы с интерактивными модальными окнами, характеристиками борцов и SVG-генерацией.
-            </p>
-          </div>
-          <div>
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-5">
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">HTML/CSS</span>
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">JavaScript</span>
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">SPA</span>
-            </div>
-            <div class="flex items-center gap-4">
-              <a href="https://n30n41ks.github.io/sitevolbor/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-emerald-400 hover:underline inline-flex items-center gap-1">
-                Демо <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <div class="flex items-center gap-5 text-sm font-medium shrink-0">
+              <a href="https://github.com/N30N41KS/sitevolbor" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-white hover:text-fuchsia-300 transition-colors">
+                <span>GitHub</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
               </a>
-              <a href="https://github.com/N30N41KS/sitevolbor" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-cyan-400 hover:underline inline-flex items-center gap-1">
-                Код <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <a href="https://n30n41ks.github.io/sitevolbor/" target="_blank" rel="noopener noreferrer" class="btn-ghost py-2 px-4 text-xs">
+                <span>Live Demo</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
               </a>
             </div>
-          </div>
-        </article>
-
-        <!-- 10 OP_BD -->
-        <article class="project-node ctos-panel ctos-brackets p-6 flex flex-col justify-between" data-category="desktop">
-          <div>
-            <div class="flex items-center justify-between font-mono text-xs mb-3">
-              <span class="text-cyan-400">NODE_10 // DATABASE</span>
-              <span class="text-amber-400">POSTGRESQL</span>
-            </div>
-            <h2 class="font-display text-lg font-bold text-white mb-2">Базы данных (OP_BD)</h2>
-            <p class="text-sm text-slate-300 mb-5">
-              Проектирование реляционных баз данных на PostgreSQL: схемы таблиц (продавцы, товары, клиенты, заказы), SQL-скрипты и резервные копии.
-            </p>
-          </div>
-          <div>
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] mb-5">
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">PostgreSQL</span>
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">PL/pgSQL</span>
-              <span class="px-2 py-0.5 border border-cyan-500/25 bg-cyan-500/5 text-slate-300">SQL</span>
-            </div>
-            <a href="https://github.com/N30N41KS/OP_BD" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-wider text-cyan-400 hover:underline inline-flex items-center gap-1.5">
-              Исходный код <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            </a>
           </div>
         </article>
 
       </section>
+
     </main>
 
-    <footer class="border-t border-cyan-500/15 py-6 text-center font-mono text-xs text-slate-500">
-      <p>ctOS_PORTFOLIO // © <span id="year"></span> Зяблов Ярослав (N30N41KS)</p>
+    <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 border-t border-white/[0.07] text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <div>© <span id="year">2026</span> Ярослав Зяблов (N30N41KS) · Москва</div>
+      <div class="flex items-center gap-5">
+        <a href="https://github.com/N30N41KS" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+        <a href="https://t.me/N30N41Kz" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Telegram</a>
+        <a href="./contacts.html" class="hover:text-white transition-colors">Связь</a>
+      </div>
     </footer>
   </div>
 
-  <!-- DedSec AI Proxy Floating Button & Window -->
-  <button id="ai-chat-toggle" type="button" class="fixed bottom-6 right-6 px-4 py-3.5 bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-mono text-xs font-bold uppercase tracking-wider shadow-[0_0_24px_rgba(0,229,255,0.45)] flex items-center gap-2 z-50 cursor-pointer" style="clip-path: polygon(0 8px, 8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);" aria-label="Открыть чат с ИИ">
-    <i data-lucide="terminal-square" class="w-4 h-4 pointer-events-none"></i>
-    <span class="hidden sm:inline">AI_PROXY</span>
-  </button>
+  <!-- Floating AI Widget -->
+  <div id="ai-chat-widget" class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50">
+    <button
+      id="ai-chat-toggle"
+      type="button"
+      class="flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#0e101a]/90 backdrop-blur-xl border border-white/15 text-white shadow-2xl shadow-violet-950/40 hover:border-violet-400/60 hover:-translate-y-0.5 transition-all"
+      aria-label="Открыть чат с AI-ассистентом"
+    >
+      <span class="w-2 h-2 rounded-full bg-violet-400 animate-pulse"></span>
+      <span class="text-sm font-medium">AI-ассистент</span>
+    </button>
 
-  <div id="ai-chat-window" role="dialog" aria-label="ctOS AI Помощник" class="fixed bottom-24 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 border border-cyan-500/50 bg-[#070b12]/95 backdrop-blur-xl shadow-[0_0_40px_rgba(0,229,255,0.2)] flex-col hidden z-50 overflow-hidden">
-    <div class="px-4 py-3 bg-cyan-500/10 border-b border-cyan-500/30 flex justify-between items-center">
-      <div class="flex items-center gap-2.5">
-        <span class="w-2 h-2 bg-emerald-400 animate-pulse"></span>
-        <div>
-          <h3 class="font-mono font-bold text-xs uppercase tracking-wider text-cyan-300">ctOS // AI_PROXY</h3>
-          <p class="font-mono text-[10px] text-slate-400">ENCRYPTED LINK ESTABLISHED</p>
+    <div
+      id="ai-chat-window"
+      role="dialog"
+      aria-label="AI-ассистент Ярослава"
+      class="hidden fixed bottom-20 left-4 right-4 sm:left-auto sm:right-7 sm:w-[390px] h-[510px] max-h-[76vh] flex-col rounded-3xl bg-[#0a0b12]/95 backdrop-blur-2xl border border-white/15 shadow-2xl shadow-black/80 overflow-hidden"
+    >
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span class="font-display font-bold text-sm text-white">AI-ассистент</span>
+          <span class="text-[11px] font-mono text-slate-500">N30N41KS</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <button id="ai-chat-reset" type="button" class="p-1.5 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors" title="Очистить диалог" aria-label="Очистить диалог">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          </button>
+          <button id="ai-chat-close" type="button" class="p-1.5 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors" title="Закрыть" aria-label="Закрыть чат">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
         </div>
       </div>
-      <div class="flex items-center gap-1">
-        <button id="ai-chat-reset" type="button" class="p-1.5 text-slate-400 hover:text-cyan-300 cursor-pointer" title="Новый диалог" aria-label="Очистить чат">
-          <i data-lucide="rotate-ccw" class="w-4 h-4 pointer-events-none"></i>
+
+      <div id="ai-chat-messages" class="flex-1 p-4 overflow-y-auto flex flex-col gap-3 text-sm"></div>
+
+      <div id="ai-quick-prompts" class="px-4 pb-3 flex flex-wrap gap-1.5">
+        <button type="button" class="quick-prompt px-3 py-1 rounded-full text-xs border border-white/10 bg-white/[0.04] text-slate-300 hover:border-violet-400/50 hover:text-white transition-colors" data-prompt="Расскажи о мобильных проектах Ярослава">
+          Mobile проекты
         </button>
-        <button id="ai-chat-close" type="button" class="p-1.5 text-slate-400 hover:text-cyan-300 cursor-pointer" aria-label="Закрыть чат">
-          <i data-lucide="x" class="w-4 h-4 pointer-events-none"></i>
+        <button type="button" class="quick-prompt px-3 py-1 rounded-full text-xs border border-white/10 bg-white/[0.04] text-slate-300 hover:border-violet-400/50 hover:text-white transition-colors" data-prompt="Что умеет бот CPPK-BOT?">
+          Про CPPK-BOT
         </button>
       </div>
-    </div>
 
-    <div id="ai-chat-messages" class="p-4 h-80 overflow-y-auto flex flex-col gap-3 font-sans"></div>
-
-    <div id="ai-quick-prompts" class="px-3 py-2 border-t border-cyan-500/20 flex flex-wrap gap-1.5 bg-[#05080d]">
-      <button type="button" data-prompt="Расскажи о проектах на Android и Flutter" class="quick-prompt font-mono text-[11px] px-2.5 py-1 border border-cyan-500/35 text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 cursor-pointer">Android/Flutter</button>
-      <button type="button" data-prompt="Что за проект HelpDesk на C#?" class="quick-prompt font-mono text-[11px] px-2.5 py-1 border border-cyan-500/35 text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 cursor-pointer">HelpDesk C#</button>
-      <button type="button" data-prompt="Готов ли Ярослав к стажировке?" class="quick-prompt font-mono text-[11px] px-2.5 py-1 border border-cyan-500/35 text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/20 cursor-pointer">Стажировка</button>
-    </div>
-
-    <div class="p-3 border-t border-cyan-500/25 bg-[#05080d]">
-      <form id="ai-chat-form" class="flex gap-2 items-center">
-        <input type="text" id="ai-chat-input" maxlength="500" placeholder="> Введите запрос..." class="w-full bg-[#0b1320] text-slate-100 border border-cyan-500/30 px-3 py-2 text-sm font-mono focus:outline-none focus:border-cyan-400" autocomplete="off">
-        <button type="submit" id="ai-chat-submit" class="px-3 py-2 bg-cyan-400 hover:bg-cyan-300 disabled:opacity-50 text-slate-950 font-mono text-xs font-bold shrink-0 cursor-pointer" aria-label="Отправить">
-          <i data-lucide="send" class="w-4 h-4 pointer-events-none"></i>
+      <form id="ai-chat-form" class="p-3.5 border-t border-white/10 flex gap-2 bg-white/[0.02]">
+        <input
+          type="text"
+          id="ai-chat-input"
+          placeholder="Задай вопрос..."
+          autocomplete="off"
+          required
+          maxlength="500"
+          class="flex-1 px-4 py-2 rounded-full bg-white/[0.05] border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-400"
+        >
+        <button
+          id="ai-chat-submit"
+          type="submit"
+          class="w-10 h-10 rounded-full bg-white text-slate-950 flex items-center justify-center hover:bg-violet-100 transition-colors shrink-0 disabled:opacity-50"
+          aria-label="Отправить"
+        >
+          <i data-lucide="arrow-up" class="w-4 h-4"></i>
         </button>
       </form>
     </div>

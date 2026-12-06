@@ -2,15 +2,16 @@ const AI_API_URL = 'https://vizit-ai-backend.n30n41ks.workers.dev';
 const CHAT_HISTORY_KEY = 'vizit_chat_history';
 const CHAT_SESSION_KEY = 'chat_session_id';
 const WELCOME_TEXT =
-  'ctOS // AI_PROXY подключён. Спроси меня о навыках Ярослава, его проектах (AutoFix, HelpDesk на C#, Flutter-приложение, Telegram-боты, БД) или стажировке!';
+  'Привет! Я AI-ассистент Ярослава Зяблова (N30N41KS). Могу рассказать о его стеке, 9 проектах на GitHub (AutoFix, HelpDesk, chemp_android, CPPK-BOT и др.) или условиях стажировки.';
 
 document.addEventListener('DOMContentLoaded', () => {
   initIcons();
   initYear();
   initStarfield();
+  initCardGlow();
   initProjectFilters();
   initEmailCopy();
-  initCtosTerminal();
+  initCliShell();
   initChatWidget();
 });
 
@@ -25,6 +26,20 @@ function initYear() {
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 }
 
+/* Subtle cursor light tracking on glass cards */
+function initCardGlow() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.glass-card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      card.style.setProperty('--mx', `${x.toFixed(1)}%`);
+      card.style.setProperty('--my', `${y.toFixed(1)}%`);
+    });
+  });
+}
+
 function initEmailCopy() {
   document.querySelectorAll('.copy-email-trigger').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -34,7 +49,7 @@ function initEmailCopy() {
         await navigator.clipboard.writeText(email);
         if (label) {
           const prev = label.textContent;
-          label.textContent = 'COPIED // zya1901@yandex.ru';
+          label.textContent = 'Скопировано: zya1901@yandex.ru';
           setTimeout(() => {
             label.textContent = prev;
           }, 2400);
@@ -47,7 +62,7 @@ function initEmailCopy() {
   });
 }
 
-/* Live starfield + ctOS network mesh */
+/* Live starfield background with subtle constellation connections */
 function initStarfield() {
   const canvas = document.getElementById('space-canvas');
   if (!canvas) return;
@@ -55,15 +70,17 @@ function initStarfield() {
   if (!ctx) return;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const starCount = window.innerWidth < 640 ? 80 : 125;
+  const starCount = window.innerWidth < 640 ? 75 : 120;
+  const palette = ['#ffffff', '#e2e8f0', '#c4b5fd', '#93c5fd'];
+
   const stars = Array.from({ length: starCount }, () => ({
     x: Math.random() * window.innerWidth,
     y: Math.random() * window.innerHeight,
-    r: Math.random() * 1.9 + 0.7,
-    vx: Math.random() * 0.32 - 0.16,
-    vy: Math.random() * 0.72 + 0.25,
-    a: Math.random() * 0.7 + 0.25,
-    accent: Math.random() > 0.72,
+    r: Math.random() * 1.7 + 0.65,
+    vx: Math.random() * 0.28 - 0.14,
+    vy: Math.random() * 0.58 + 0.18,
+    a: Math.random() * 0.65 + 0.25,
+    color: palette[Math.floor(Math.random() * palette.length)],
   }));
 
   const pointer = { x: -9999, y: -9999 };
@@ -88,22 +105,22 @@ function initStarfield() {
   resize();
 
   let animId = null;
-  const linkDist = 115;
+  const linkDist = 110;
 
   const draw = () => {
     const w = window.innerWidth;
     const h = window.innerHeight;
     ctx.clearRect(0, 0, w, h);
 
-    ctx.lineWidth = 0.75;
+    ctx.lineWidth = 0.7;
     for (let i = 0; i < stars.length; i++) {
       const a = stars[i];
       for (let j = i + 1; j < stars.length; j++) {
         const b = stars[j];
         const dist = Math.hypot(a.x - b.x, a.y - b.y);
         if (dist < linkDist) {
-          const alpha = (1 - dist / linkDist) * 0.18;
-          ctx.strokeStyle = `rgba(0, 229, 255, ${alpha.toFixed(3)})`;
+          const alpha = (1 - dist / linkDist) * 0.14;
+          ctx.strokeStyle = `rgba(167, 139, 250, ${alpha.toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -113,9 +130,9 @@ function initStarfield() {
 
       if (pointer.x > 0) {
         const mdist = Math.hypot(a.x - pointer.x, a.y - pointer.y);
-        if (mdist < 155) {
-          const alpha = (1 - mdist / 155) * 0.36;
-          ctx.strokeStyle = `rgba(0, 229, 255, ${alpha.toFixed(3)})`;
+        if (mdist < 150) {
+          const alpha = (1 - mdist / 150) * 0.3;
+          ctx.strokeStyle = `rgba(192, 132, 252, ${alpha.toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(pointer.x, pointer.y);
@@ -127,7 +144,7 @@ function initStarfield() {
     for (const st of stars) {
       ctx.beginPath();
       ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-      ctx.fillStyle = st.accent ? '#00e5ff' : '#ffffff';
+      ctx.fillStyle = st.color;
       ctx.globalAlpha = st.a;
       ctx.fill();
 
@@ -165,9 +182,9 @@ function initStarfield() {
 
 /* Filter projects on projects.html */
 function initProjectFilters() {
-  const buttons = document.querySelectorAll('.ctos-filter-btn');
-  const cards = document.querySelectorAll('.project-node');
-  const counter = document.getElementById('visible-nodes-count');
+  const buttons = document.querySelectorAll('.filter-pill');
+  const cards = document.querySelectorAll('.project-card');
+  const counter = document.getElementById('visible-projects-count');
   if (!buttons.length || !cards.length) return;
 
   buttons.forEach((btn) => {
@@ -184,57 +201,56 @@ function initProjectFilters() {
       });
 
       if (counter) {
-        counter.textContent = String(visibleCount).padStart(2, '0');
+        counter.textContent = String(visibleCount);
       }
     });
   });
 }
 
-/* Interactive ctOS Terminal on contacts.html */
-function initCtosTerminal() {
-  const form = document.getElementById('ctos-terminal-form');
-  const input = document.getElementById('ctos-terminal-input');
-  const out = document.getElementById('ctos-terminal-out');
+/* Interactive Quick Shell on contacts.html */
+function initCliShell() {
+  const form = document.getElementById('cli-form');
+  const input = document.getElementById('cli-input');
+  const out = document.getElementById('cli-out');
   if (!form || !input || !out) return;
 
   const commands = {
     help: [
-      'AVAILABLE COMMANDS:',
-      '  whoami    - профиль разработчика',
-      '  skills    - стек технологий',
-      '  projects  - список всех 10 узлов',
-      '  contact   - каналы связи',
-      '  clear     - очистить экран',
+      'Доступные команды:',
+      '  whoami    — краткий профиль',
+      '  skills    — ключевой стек технологий',
+      '  projects  — список 9 проектов',
+      '  contact   — контакты и ссылки',
+      '  clear     — очистить терминал',
     ],
     whoami: [
-      'TARGET: Зяблов Ярослав (N30N41KS)',
-      'ROLE:   Студент КАИТ №20 (2 курс, ИСП) | Android & Fullstack',
-      'OS:     Arch Linux',
-      'LOC:    Москва, Россия',
-      'STATUS: OPEN_TO_INTERNSHIP',
+      'Имя:     Зяблов Ярослав (N30N41KS)',
+      'Учёба:   КАИТ №20, 2-й курс, ИСП',
+      'Роль:    Android & Fullstack разработчик',
+      'ОС:      Arch Linux',
+      'Статус:  Открыт к стажировке и проектам',
     ],
     skills: [
-      'MOBILE:   Kotlin, Java, Android SDK, Flutter / Dart',
-      'BACKEND:  Python (aiogram 3, GigaChat API), C# (WPF), Cloudflare Workers',
-      'DATABASE: SQLite, PostgreSQL (PL/pgSQL)',
-      'FRONTEND: JavaScript (ES6+), HTML5, CSS3, Tailwind, Telegram WebApp',
+      'Mobile:     Kotlin, Java, Android SDK, AppWidgets, Flutter / Dart',
+      'Backend:    Python (aiogram 3, GigaChat API), C# (WPF), Cloudflare Workers',
+      'Databases:  SQLite, PostgreSQL (PL/pgSQL)',
+      'Frontend:   JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Telegram Mini Apps',
     ],
     projects: [
-      '01 AutoFix (Java/Kotlin Android)',
-      '02 HelpDesk (C# / WPF / SQL)',
-      '03 chemp_android (Flutter / Dart)',
-      '04 CPPK-BOT (Python / aiogram 3 / GigaChat)',
-      '05 cppk-webapp (Telegram Mini App)',
-      '06 android-labs (Kotlin AppWidgets)',
-      '07 webcfgpc (PC Configurator Store)',
-      '08 Saba (Interactive Research + Live Cloud)',
-      '09 sitevolbor (Wrestling History SPA)',
-      '10 OP_BD (PostgreSQL / PL/pgSQL Labs)',
+      '01 // AutoFix — Android-автосервис (Java/Kotlin, SQLite)',
+      '02 // chemp_android — мобильное приложение (Flutter / Dart)',
+      '03 // android-labs — виджеты и модули Android (Kotlin)',
+      '04 // CPPK-BOT — бот Ж/Д поддержки (Python, aiogram 3, GigaChat)',
+      '05 // cppk-webapp — Telegram Mini App со схемами маршрутов',
+      '06 // HelpDesk — десктопная тикет-система (C# / WPF)',
+      '07 // OP_BD — схемы и скрипты PostgreSQL (PL/pgSQL)',
+      '08 // CyberCore (webcfgpc) — магазин и конфигуратор ПК',
+      '09 // sitevolbor — SPA по истории вольной борьбы',
     ],
     contact: [
-      'TELEGRAM: https://t.me/N30N41Kz',
-      'GITHUB:   https://github.com/N30N41KS',
-      'EMAIL:    zya1901@yandex.ru',
+      'Telegram: https://t.me/N30N41Kz',
+      'GitHub:   https://github.com/N30N41KS',
+      'Email:    zya1901@yandex.ru',
     ],
   };
 
@@ -249,11 +265,11 @@ function initCtosTerminal() {
   const runCmd = (raw) => {
     const cmd = raw.trim().toLowerCase();
     if (!cmd) return;
-    appendLine(`root@ctos:~$ ${cmd}`, 'text-cyan-400');
+    appendLine(`n30n41ks@arch:~$ ${cmd}`, 'text-violet-300');
 
     if (cmd === 'clear') {
       out.textContent = '';
-      appendLine('ctOS_SHELL v2.04 // Введите "help" для списка команд.', 'text-slate-400');
+      appendLine('Терминал очищен. Введите "help" для списка команд.', 'text-slate-400');
       return;
     }
 
@@ -261,7 +277,7 @@ function initCtosTerminal() {
     if (lines) {
       lines.forEach((line) => appendLine(line, 'text-slate-200'));
     } else {
-      appendLine(`ERR: неизвестная команда "${cmd}". Введите "help".`, 'text-amber-400');
+      appendLine(`Неизвестная команда "${cmd}". Введите "help".`, 'text-amber-300');
     }
   };
 
@@ -271,7 +287,7 @@ function initCtosTerminal() {
     input.value = '';
   });
 
-  document.querySelectorAll('.terminal-chip').forEach((btn) => {
+  document.querySelectorAll('.cli-chip').forEach((btn) => {
     btn.addEventListener('click', () => {
       runCmd(btn.dataset.cmd || '');
       input.focus();
@@ -279,7 +295,7 @@ function initCtosTerminal() {
   });
 }
 
-/* Shared DedSec AI Proxy Chat across all pages */
+/* Shared AI Chat Widget */
 function initChatWidget() {
   const chatWindow = document.getElementById('ai-chat-window');
   const chatMessages = document.getElementById('ai-chat-messages');
@@ -329,6 +345,10 @@ function initChatWidget() {
     if (e.key === 'Escape' && !chatWindow.classList.contains('hidden')) {
       closeChat();
     }
+  });
+
+  document.querySelectorAll('.open-ai-trigger').forEach((btn) => {
+    btn.addEventListener('click', openChat);
   });
 
   if (chatReset) {
@@ -430,7 +450,7 @@ function createTypingLoader() {
   const loader = document.createElement('div');
   loader.id = 'typing-indicator';
   loader.className =
-    'self-start border border-cyan-500/30 bg-[#0b1320] p-3 typing-indicator';
+    'self-start rounded-2xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 typing-indicator';
   for (let i = 0; i < 3; i++) {
     loader.appendChild(document.createElement('span'));
   }
@@ -440,8 +460,8 @@ function createTypingLoader() {
 function appendMessageBubble(container, text, isUser) {
   const div = document.createElement('div');
   div.className = isUser
-    ? 'self-end bg-cyan-400 text-slate-950 font-medium p-3 max-w-[85%] text-sm whitespace-pre-wrap break-words'
-    : 'self-start border border-cyan-500/30 bg-[#0b1320] text-slate-200 p-3 max-w-[85%] text-sm whitespace-pre-wrap break-words';
+    ? 'self-end rounded-2xl rounded-tr-sm bg-white text-slate-950 font-medium px-3.5 py-2.5 max-w-[85%] text-sm whitespace-pre-wrap break-words shadow-sm'
+    : 'self-start rounded-2xl rounded-tl-sm border border-white/10 bg-white/[0.05] text-slate-200 px-3.5 py-2.5 max-w-[85%] text-sm whitespace-pre-wrap break-words';
 
   renderSafeTextWithLinks(div, String(text).replace(/\*/g, ''));
   container.appendChild(div);
@@ -466,7 +486,7 @@ function renderSafeTextWithLinks(targetEl, text) {
     link.href = cleanUrl;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.className = 'underline text-cyan-400 hover:text-cyan-300 break-all';
+    link.className = 'underline text-violet-300 hover:text-violet-200 break-all';
     link.textContent = cleanUrl;
     targetEl.appendChild(link);
 
