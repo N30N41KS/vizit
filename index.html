@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0&icon_names=robot_2">
   <script>
     (function () {
       try {
@@ -39,6 +40,11 @@
   <script src="./app.js" defer></script>
   <style>
     body { font-family: 'Noto Sans', system-ui, sans-serif; transition: background-color 0.35s ease, color 0.35s ease; }
+
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      line-height: 1;
+    }
 
     #ai-chat-messages::-webkit-scrollbar { width: 6px; }
     #ai-chat-messages::-webkit-scrollbar-track { background: transparent; }
@@ -451,16 +457,16 @@
     </div>
   </div>
 
-  <button id="ai-chat-toggle" type="button" class="fixed bottom-6 right-6 p-4 bg-purple-600 hover:bg-purple-700 text-white rounded-full shadow-[0_0_15px_rgba(168,85,247,0.5)] transition-transform hover:scale-110 z-50 cursor-pointer" aria-label="Открыть чат с ИИ">
-    <i data-lucide="sparkles" class="w-6 h-6 pointer-events-none"></i>
+  <button id="ai-chat-toggle" type="button" class="fixed bottom-6 right-6 w-14 h-14 flex items-center justify-center bg-purple-600 hover:bg-purple-700 text-white rounded-full shadow-[0_0_15px_rgba(168,85,247,0.5)] transition-transform hover:scale-110 z-50 cursor-pointer" aria-label="Открыть чат с ИИ">
+    <span class="material-symbols-rounded text-[28px] pointer-events-none select-none" aria-hidden="true">robot_2</span>
   </button>
 
   <div id="ai-chat-window" role="dialog" aria-label="AI Помощник Ярослава" class="fixed bottom-24 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 bg-white border border-gray-200 dark:bg-[#111] dark:border-gray-700 rounded-2xl shadow-2xl flex-col hidden z-50 overflow-hidden transition-colors duration-300">
 
     <div class="bg-gray-100 border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700 p-4 flex justify-between items-center transition-colors duration-300">
       <div class="flex items-center gap-2">
-        <div class="w-8 h-8 rounded-full bg-purple-600 flex items-center justify-center">
-          <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+        <div class="w-8 h-8 rounded-full bg-purple-600 flex items-center justify-center text-white">
+          <span class="material-symbols-rounded text-[20px] select-none" aria-hidden="true">robot_2</span>
         </div>
         <div>
           <h3 class="text-gray-800 dark:text-white font-bold text-sm">AI Помощник Ярослава</h3>
