@@ -1,6 +1,7 @@
 const AI_API_URL = 'https://vizit-ai-backend.n30n41ks.workers.dev';
 const CHAT_HISTORY_KEY = 'vizit_chat_history';
 const CHAT_SESSION_KEY = 'chat_session_id';
+const PALETTE_KEY = 'm3_palette';
 const WELCOME_TEXT =
   'Привет! Я цифровой помощник Ярослава. Спроси меня о его навыках или проектах (например, про AutoFix под Android, Telegram-бота с GigaChat или конфигуратор ПК)!';
 
@@ -8,8 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initIcons();
   initYear();
   initThemeToggle();
+  initPalettePicker();
   initStarfield();
-  initBentoSpotlight();
   initEmailCopy();
   initChatWidget();
 });
@@ -29,6 +30,10 @@ function isDarkMode() {
   return document.documentElement.classList.contains('dark');
 }
 
+function getCssVar(name, fallback) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+}
+
 function initThemeToggle() {
   const btn = document.getElementById('theme-toggle');
   if (!btn) return;
@@ -38,6 +43,39 @@ function initThemeToggle() {
     try {
       localStorage.setItem('theme', nextDark ? 'dark' : 'light');
     } catch (e) {}
+  });
+}
+
+function initPalettePicker() {
+  const buttons = document.querySelectorAll('.palette-dot');
+  if (!buttons.length) return;
+
+  const updateActiveRing = (activeSeed) => {
+    buttons.forEach((btn) => {
+      const isSelected = btn.dataset.seed === activeSeed;
+      btn.classList.toggle('ring-2', isSelected);
+      btn.classList.toggle('ring-current', isSelected);
+      btn.classList.toggle('scale-110', isSelected);
+      btn.setAttribute('aria-pressed', String(isSelected));
+    });
+  };
+
+  const currentSeed = document.documentElement.getAttribute('data-palette') || 'dedsec';
+  updateActiveRing(currentSeed);
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const seed = btn.dataset.seed || 'dedsec';
+      if (seed === 'dedsec') {
+        document.documentElement.removeAttribute('data-palette');
+      } else {
+        document.documentElement.setAttribute('data-palette', seed);
+      }
+      try {
+        localStorage.setItem(PALETTE_KEY, seed);
+      } catch (e) {}
+      updateActiveRing(seed);
+    });
   });
 }
 
@@ -67,15 +105,26 @@ function initStarfield() {
   if (!ctx) return;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const stars = Array.from({ length: 140 }, () => ({
+  const starCount = window.innerWidth < 640 ? 85 : 130;
+  const stars = Array.from({ length: starCount }, () => ({
     x: Math.random() * window.innerWidth,
     y: Math.random() * window.innerHeight,
-    r: Math.random() * 2.2 + 0.8,
-    vx: Math.random() * 0.3 - 0.15,
-    vy: Math.random() * 0.9 + 0.3,
-    a: Math.random() * 0.8 + 0.2,
-    accent: Math.random() > 0.85,
+    r: Math.random() * 2 + 0.8,
+    vx: Math.random() * 0.34 - 0.17,
+    vy: Math.random() * 0.75 + 0.25,
+    a: Math.random() * 0.7 + 0.25,
+    accent: Math.random() > 0.78,
   }));
+
+  const pointer = { x: -9999, y: -9999 };
+  window.addEventListener('pointermove', (e) => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+  });
+  window.addEventListener('pointerleave', () => {
+    pointer.x = -9999;
+    pointer.y = -9999;
+  });
 
   const resize = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -90,16 +139,56 @@ function initStarfield() {
   resize();
 
   let animId = null;
+  const linkDist = 115;
+
   const draw = () => {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const starColor = isDarkMode() ? '#ffffff' : '#94a3b8';
+    const dark = isDarkMode();
+    const primaryHex = getCssVar('--md-primary', dark ? '#d0bcff' : '#6750a4');
+    const primaryRgb = getCssVar('--md-primary-rgb', dark ? '208, 188, 255' : '103, 80, 164');
+    const baseStarColor = dark ? '#ffffff' : '#64748b';
 
     ctx.clearRect(0, 0, w, h);
+
+    // Subtle Watch Dogs ctOS mesh links between nearby stars & cursor
+    ctx.lineWidth = 0.75;
+    for (let i = 0; i < stars.length; i++) {
+      const a = stars[i];
+      for (let j = i + 1; j < stars.length; j++) {
+        const b = stars[j];
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < linkDist) {
+          const alpha = (1 - dist / linkDist) * (dark ? 0.16 : 0.12);
+          ctx.strokeStyle = `rgba(${primaryRgb}, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+
+      if (pointer.x > 0) {
+        const mdx = a.x - pointer.x;
+        const mdy = a.y - pointer.y;
+        const mdist = Math.hypot(mdx, mdy);
+        if (mdist < 150) {
+          const alpha = (1 - mdist / 150) * (dark ? 0.32 : 0.22);
+          ctx.strokeStyle = `rgba(${primaryRgb}, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.stroke();
+        }
+      }
+    }
+
     for (const st of stars) {
       ctx.beginPath();
       ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-      ctx.fillStyle = st.accent ? '#a855f7' : starColor;
+      ctx.fillStyle = st.accent ? primaryHex : baseStarColor;
       ctx.globalAlpha = st.a;
       ctx.fill();
 
@@ -114,6 +203,7 @@ function initStarfield() {
         if (st.x > w) st.x = 0;
       }
     }
+    ctx.globalAlpha = 1;
 
     if (!prefersReducedMotion && !document.hidden) {
       animId = requestAnimationFrame(draw);
@@ -132,19 +222,6 @@ function initStarfield() {
   });
 
   draw();
-}
-
-function initBentoSpotlight() {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) return;
-
-  document.querySelectorAll('.bento-card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-    });
-  });
 }
 
 function initChatWidget() {
@@ -297,7 +374,7 @@ function createTypingLoader() {
   const loader = document.createElement('div');
   loader.id = 'typing-indicator';
   loader.className =
-    'self-start bg-white border border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700 dark:shadow-none p-3 rounded-2xl rounded-tl-none typing-indicator';
+    'self-start border m3-surface p-3 rounded-2xl rounded-tl-md typing-indicator';
   for (let i = 0; i < 3; i++) {
     loader.appendChild(document.createElement('span'));
   }
@@ -307,8 +384,8 @@ function createTypingLoader() {
 function appendMessageBubble(container, text, isUser) {
   const div = document.createElement('div');
   div.className = isUser
-    ? 'self-end bg-purple-600 text-white p-3 rounded-2xl rounded-tr-none max-w-[85%] text-sm whitespace-pre-wrap break-words'
-    : 'self-start bg-white text-gray-800 border border-gray-200 shadow-sm dark:bg-gray-800 dark:text-gray-200 dark:border-gray-700 dark:shadow-none p-3 rounded-2xl rounded-tl-none max-w-[85%] text-sm whitespace-pre-wrap break-words';
+    ? 'self-end m3-filled-btn p-3 rounded-2xl rounded-tr-md max-w-[85%] text-sm whitespace-pre-wrap break-words'
+    : 'self-start border m3-surface p-3 rounded-2xl rounded-tl-md max-w-[85%] text-sm whitespace-pre-wrap break-words';
 
   renderSafeTextWithLinks(div, String(text).replace(/\*/g, ''));
   container.appendChild(div);
@@ -333,7 +410,7 @@ function renderSafeTextWithLinks(targetEl, text) {
     link.href = cleanUrl;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.className = 'underline text-purple-600 dark:text-purple-400 hover:opacity-80 break-all';
+    link.className = 'underline m3-primary-text hover:opacity-80 break-all';
     link.textContent = cleanUrl;
     targetEl.appendChild(link);
 
