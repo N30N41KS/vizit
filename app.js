@@ -2,13 +2,12 @@ const AI_API_URL = 'https://vizit-ai-backend.n30n41ks.workers.dev';
 const CHAT_HISTORY_KEY = 'vizit_chat_history';
 const CHAT_SESSION_KEY = 'chat_session_id';
 const WELCOME_TEXT =
-  'Привет! Я AI-ассистент Ярослава Зяблова (N30N41KS). Могу рассказать о его стеке, 9 проектах на GitHub (AutoFix, HelpDesk, chemp_android, CPPK-BOT и др.) или условиях стажировки.';
+  'Привет! Я AI-помощник Ярослава Зяблова (N30N41KS). Подскажу по 9 проектам на GitHub (AutoFix, HelpDesk, chemp_android, CPPK-BOT и др.), стеку технологий или стажировке.';
 
 document.addEventListener('DOMContentLoaded', () => {
   initIcons();
   initYear();
   initStarfield();
-  initCardGlow();
   initProjectFilters();
   initEmailCopy();
   initCliShell();
@@ -26,20 +25,6 @@ function initYear() {
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 }
 
-/* Subtle cursor light tracking on glass cards */
-function initCardGlow() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.querySelectorAll('.glass-card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      card.style.setProperty('--mx', `${x.toFixed(1)}%`);
-      card.style.setProperty('--my', `${y.toFixed(1)}%`);
-    });
-  });
-}
-
 function initEmailCopy() {
   document.querySelectorAll('.copy-email-trigger').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -49,7 +34,7 @@ function initEmailCopy() {
         await navigator.clipboard.writeText(email);
         if (label) {
           const prev = label.textContent;
-          label.textContent = 'Скопировано: zya1901@yandex.ru';
+          label.textContent = 'Скопировано в буфер';
           setTimeout(() => {
             label.textContent = prev;
           }, 2400);
@@ -62,7 +47,7 @@ function initEmailCopy() {
   });
 }
 
-/* Live starfield background with subtle constellation connections */
+/* Calm live starfield background suited to Material Dark Clean */
 function initStarfield() {
   const canvas = document.getElementById('space-canvas');
   if (!canvas) return;
@@ -70,16 +55,16 @@ function initStarfield() {
   if (!ctx) return;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const starCount = window.innerWidth < 640 ? 75 : 120;
-  const palette = ['#ffffff', '#e2e8f0', '#c4b5fd', '#93c5fd'];
+  const starCount = window.innerWidth < 640 ? 65 : 110;
+  const palette = ['#e3e3e3', '#c4c7c5', '#a8c7fa'];
 
   const stars = Array.from({ length: starCount }, () => ({
     x: Math.random() * window.innerWidth,
     y: Math.random() * window.innerHeight,
-    r: Math.random() * 1.7 + 0.65,
-    vx: Math.random() * 0.28 - 0.14,
-    vy: Math.random() * 0.58 + 0.18,
-    a: Math.random() * 0.65 + 0.25,
+    r: Math.random() * 1.5 + 0.55,
+    vx: Math.random() * 0.22 - 0.11,
+    vy: Math.random() * 0.45 + 0.14,
+    a: Math.random() * 0.55 + 0.2,
     color: palette[Math.floor(Math.random() * palette.length)],
   }));
 
@@ -105,22 +90,22 @@ function initStarfield() {
   resize();
 
   let animId = null;
-  const linkDist = 110;
+  const linkDist = 105;
 
   const draw = () => {
     const w = window.innerWidth;
     const h = window.innerHeight;
     ctx.clearRect(0, 0, w, h);
 
-    ctx.lineWidth = 0.7;
+    ctx.lineWidth = 0.65;
     for (let i = 0; i < stars.length; i++) {
       const a = stars[i];
       for (let j = i + 1; j < stars.length; j++) {
         const b = stars[j];
         const dist = Math.hypot(a.x - b.x, a.y - b.y);
         if (dist < linkDist) {
-          const alpha = (1 - dist / linkDist) * 0.14;
-          ctx.strokeStyle = `rgba(167, 139, 250, ${alpha.toFixed(3)})`;
+          const alpha = (1 - dist / linkDist) * 0.11;
+          ctx.strokeStyle = `rgba(168, 199, 250, ${alpha.toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -130,9 +115,9 @@ function initStarfield() {
 
       if (pointer.x > 0) {
         const mdist = Math.hypot(a.x - pointer.x, a.y - pointer.y);
-        if (mdist < 150) {
-          const alpha = (1 - mdist / 150) * 0.3;
-          ctx.strokeStyle = `rgba(192, 132, 252, ${alpha.toFixed(3)})`;
+        if (mdist < 140) {
+          const alpha = (1 - mdist / 140) * 0.25;
+          ctx.strokeStyle = `rgba(168, 199, 250, ${alpha.toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(pointer.x, pointer.y);
@@ -182,7 +167,7 @@ function initStarfield() {
 
 /* Filter projects on projects.html */
 function initProjectFilters() {
-  const buttons = document.querySelectorAll('.filter-pill');
+  const buttons = document.querySelectorAll('.filter-chip');
   const cards = document.querySelectorAll('.project-card');
   const counter = document.getElementById('visible-projects-count');
   if (!buttons.length || !cards.length) return;
@@ -207,7 +192,7 @@ function initProjectFilters() {
   });
 }
 
-/* Interactive Quick Shell on contacts.html */
+/* Interactive Shell on contacts.html */
 function initCliShell() {
   const form = document.getElementById('cli-form');
   const input = document.getElementById('cli-input');
@@ -216,12 +201,12 @@ function initCliShell() {
 
   const commands = {
     help: [
-      'Доступные команды:',
-      '  whoami    — краткий профиль',
-      '  skills    — ключевой стек технологий',
-      '  projects  — список 9 проектов',
-      '  contact   — контакты и ссылки',
-      '  clear     — очистить терминал',
+      'Команды:',
+      '  whoami    — о разработчике',
+      '  skills    — стек технологий',
+      '  projects  — 9 проектов на GitHub',
+      '  contact   — контакты',
+      '  clear     — очистить вывод',
     ],
     whoami: [
       'Имя:     Зяблов Ярослав (N30N41KS)',
@@ -237,15 +222,15 @@ function initCliShell() {
       'Frontend:   JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Telegram Mini Apps',
     ],
     projects: [
-      '01 // AutoFix — Android-автосервис (Java/Kotlin, SQLite)',
-      '02 // chemp_android — мобильное приложение (Flutter / Dart)',
-      '03 // android-labs — виджеты и модули Android (Kotlin)',
-      '04 // CPPK-BOT — бот Ж/Д поддержки (Python, aiogram 3, GigaChat)',
-      '05 // cppk-webapp — Telegram Mini App со схемами маршрутов',
-      '06 // HelpDesk — десктопная тикет-система (C# / WPF)',
-      '07 // OP_BD — схемы и скрипты PostgreSQL (PL/pgSQL)',
-      '08 // CyberCore (webcfgpc) — магазин и конфигуратор ПК',
-      '09 // sitevolbor — SPA по истории вольной борьбы',
+      '1. AutoFix — Android-приложение для автосервиса (Java/Kotlin, SQLite)',
+      '2. chemp_android — мобильное приложение на Flutter / Dart',
+      '3. android-labs — виджеты и модули Android (Kotlin)',
+      '4. CPPK-BOT — Telegram-бот поддержки ж/д (Python, aiogram 3, GigaChat)',
+      '5. cppk-webapp — Telegram Mini App со схемами маршрутов',
+      '6. HelpDesk — тикет-система на C# (WPF / XAML)',
+      '7. OP_BD — схемы и SQL-скрипты PostgreSQL (PL/pgSQL)',
+      '8. CyberCore (webcfgpc) — магазин и конфигуратор ПК',
+      '9. sitevolbor — информационный SPA по вольной борьбе',
     ],
     contact: [
       'Telegram: https://t.me/N30N41Kz',
@@ -254,7 +239,7 @@ function initCliShell() {
     ],
   };
 
-  const appendLine = (text, cls = 'text-slate-300') => {
+  const appendLine = (text, cls = 'text-[#c4c7c5]') => {
     const div = document.createElement('div');
     div.className = `whitespace-pre-wrap ${cls}`;
     div.textContent = text;
@@ -265,19 +250,19 @@ function initCliShell() {
   const runCmd = (raw) => {
     const cmd = raw.trim().toLowerCase();
     if (!cmd) return;
-    appendLine(`n30n41ks@arch:~$ ${cmd}`, 'text-violet-300');
+    appendLine(`$ ${cmd}`, 'text-[#a8c7fa]');
 
     if (cmd === 'clear') {
       out.textContent = '';
-      appendLine('Терминал очищен. Введите "help" для списка команд.', 'text-slate-400');
+      appendLine('Введите команду или выберите одну из кнопок выше.', 'text-[#9aa0a6]');
       return;
     }
 
     const lines = commands[cmd];
     if (lines) {
-      lines.forEach((line) => appendLine(line, 'text-slate-200'));
+      lines.forEach((line) => appendLine(line, 'text-[#e3e3e3]'));
     } else {
-      appendLine(`Неизвестная команда "${cmd}". Введите "help".`, 'text-amber-300');
+      appendLine(`Команда "${cmd}" не найдена. Введите help.`, 'text-amber-300');
     }
   };
 
@@ -295,7 +280,7 @@ function initCliShell() {
   });
 }
 
-/* Shared AI Chat Widget */
+/* Shared AI Assistant Chat Widget */
 function initChatWidget() {
   const chatWindow = document.getElementById('ai-chat-window');
   const chatMessages = document.getElementById('ai-chat-messages');
@@ -347,10 +332,6 @@ function initChatWidget() {
     }
   });
 
-  document.querySelectorAll('.open-ai-trigger').forEach((btn) => {
-    btn.addEventListener('click', openChat);
-  });
-
   if (chatReset) {
     chatReset.addEventListener('click', () => {
       if (isSending) return;
@@ -389,9 +370,9 @@ function initChatWidget() {
         body: JSON.stringify({ text, sessionId }),
       });
       const data = await res.json();
-      replyText = data.reply || (res.ok ? 'Пустой ответ от ИИ.' : 'Ошибка на сервере-посреднике.');
+      replyText = data.reply || (res.ok ? 'Пустой ответ от ИИ.' : 'Ошибка на сервере.');
     } catch (e) {
-      replyText = 'Сервер ИИ сейчас отдыхает. Попробуй чуть позже!';
+      replyText = 'Сервер ИИ сейчас недоступен. Попробуйте чуть позже.';
     }
 
     loader.remove();
@@ -450,7 +431,7 @@ function createTypingLoader() {
   const loader = document.createElement('div');
   loader.id = 'typing-indicator';
   loader.className =
-    'self-start rounded-2xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 typing-indicator';
+    'self-start rounded-2xl border border-white/10 bg-[#1e232e] px-3.5 py-2.5 typing-indicator';
   for (let i = 0; i < 3; i++) {
     loader.appendChild(document.createElement('span'));
   }
@@ -460,8 +441,8 @@ function createTypingLoader() {
 function appendMessageBubble(container, text, isUser) {
   const div = document.createElement('div');
   div.className = isUser
-    ? 'self-end rounded-2xl rounded-tr-sm bg-white text-slate-950 font-medium px-3.5 py-2.5 max-w-[85%] text-sm whitespace-pre-wrap break-words shadow-sm'
-    : 'self-start rounded-2xl rounded-tl-sm border border-white/10 bg-white/[0.05] text-slate-200 px-3.5 py-2.5 max-w-[85%] text-sm whitespace-pre-wrap break-words';
+    ? 'self-end rounded-2xl rounded-tr-sm bg-[#a8c7fa] text-[#062e6f] font-medium px-3.5 py-2.5 max-w-[85%] text-sm whitespace-pre-wrap break-words'
+    : 'self-start rounded-2xl rounded-tl-sm border border-white/10 bg-[#1e232e] text-[#e3e3e3] px-3.5 py-2.5 max-w-[85%] text-sm whitespace-pre-wrap break-words';
 
   renderSafeTextWithLinks(div, String(text).replace(/\*/g, ''));
   container.appendChild(div);
@@ -486,7 +467,7 @@ function renderSafeTextWithLinks(targetEl, text) {
     link.href = cleanUrl;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.className = 'underline text-violet-300 hover:text-violet-200 break-all';
+    link.className = 'underline text-[#a8c7fa] hover:text-white break-all';
     link.textContent = cleanUrl;
     targetEl.appendChild(link);
 
