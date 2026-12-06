@@ -2,15 +2,14 @@ const AI_API_URL = 'https://vizit-ai-backend.n30n41ks.workers.dev';
 const CHAT_HISTORY_KEY = 'vizit_chat_history';
 const CHAT_SESSION_KEY = 'chat_session_id';
 const WELCOME_TEXT =
-  'Привет! Я AI-помощник Ярослава Зяблова (N30N41KS). Подскажу по 9 проектам на GitHub (AutoFix, HelpDesk, chemp_android, CPPK-BOT и др.), стеку технологий или стажировке.';
+  'Привет! Я цифровой помощник Ярослава. Спроси меня о его навыках или проектах (например, про AutoFix под Android, Telegram-бота с GigaChat или конфигуратор ПК)!';
 
 document.addEventListener('DOMContentLoaded', () => {
   initIcons();
   initYear();
+  initThemeToggle();
   initStarfield();
-  initProjectFilters();
   initEmailCopy();
-  initCliShell();
   initChatWidget();
 });
 
@@ -25,58 +24,57 @@ function initYear() {
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 }
 
-function initEmailCopy() {
-  document.querySelectorAll('.copy-email-trigger').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const email = `${btn.dataset.user}@${btn.dataset.domain}`;
-      const label = btn.querySelector('.copy-email-label');
-      try {
-        await navigator.clipboard.writeText(email);
-        if (label) {
-          const prev = label.textContent;
-          label.textContent = 'Скопировано в буфер';
-          setTimeout(() => {
-            label.textContent = prev;
-          }, 2400);
-        }
-      } catch (e) {}
-      if (btn.dataset.mailto === 'true') {
-        window.location.href = `mailto:${email}`;
-      }
-    });
+function isDarkMode() {
+  return document.documentElement.classList.contains('dark');
+}
+
+function initThemeToggle() {
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    const nextDark = !isDarkMode();
+    document.documentElement.classList.toggle('dark', nextDark);
+    try {
+      localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+    } catch (e) {}
   });
 }
 
-/* Calm live starfield background suited to Material Dark Clean */
+function initEmailCopy() {
+  const btn = document.getElementById('copy-email-btn');
+  const label = document.getElementById('copy-email-label');
+  if (!btn || !label) return;
+
+  btn.addEventListener('click', async () => {
+    const email = `${btn.dataset.user}@${btn.dataset.domain}`;
+    try {
+      await navigator.clipboard.writeText(email);
+      label.textContent = 'Скопировано!';
+      setTimeout(() => {
+        label.textContent = 'Email';
+      }, 2000);
+    } catch (e) {}
+    window.location.href = `mailto:${email}`;
+  });
+}
+
 function initStarfield() {
   const canvas = document.getElementById('space-canvas');
   if (!canvas) return;
+
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const starCount = window.innerWidth < 640 ? 65 : 110;
-  const palette = ['#e3e3e3', '#c4c7c5', '#a8c7fa'];
-
-  const stars = Array.from({ length: starCount }, () => ({
+  const stars = Array.from({ length: 140 }, () => ({
     x: Math.random() * window.innerWidth,
     y: Math.random() * window.innerHeight,
-    r: Math.random() * 1.5 + 0.55,
-    vx: Math.random() * 0.22 - 0.11,
-    vy: Math.random() * 0.45 + 0.14,
-    a: Math.random() * 0.55 + 0.2,
-    color: palette[Math.floor(Math.random() * palette.length)],
+    r: Math.random() * 2.2 + 0.8,
+    vx: Math.random() * 0.3 - 0.15,
+    vy: Math.random() * 0.9 + 0.3,
+    a: Math.random() * 0.8 + 0.2,
+    accent: Math.random() > 0.85,
   }));
-
-  const pointer = { x: -9999, y: -9999 };
-  window.addEventListener('pointermove', (e) => {
-    pointer.x = e.clientX;
-    pointer.y = e.clientY;
-  });
-  window.addEventListener('pointerleave', () => {
-    pointer.x = -9999;
-    pointer.y = -9999;
-  });
 
   const resize = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -86,50 +84,21 @@ function initStarfield() {
     canvas.style.height = `${window.innerHeight}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   };
+
   window.addEventListener('resize', resize);
   resize();
 
   let animId = null;
-  const linkDist = 105;
-
   const draw = () => {
     const w = window.innerWidth;
     const h = window.innerHeight;
+    const starColor = isDarkMode() ? '#ffffff' : '#94a3b8';
+
     ctx.clearRect(0, 0, w, h);
-
-    ctx.lineWidth = 0.65;
-    for (let i = 0; i < stars.length; i++) {
-      const a = stars[i];
-      for (let j = i + 1; j < stars.length; j++) {
-        const b = stars[j];
-        const dist = Math.hypot(a.x - b.x, a.y - b.y);
-        if (dist < linkDist) {
-          const alpha = (1 - dist / linkDist) * 0.11;
-          ctx.strokeStyle = `rgba(168, 199, 250, ${alpha.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
-        }
-      }
-
-      if (pointer.x > 0) {
-        const mdist = Math.hypot(a.x - pointer.x, a.y - pointer.y);
-        if (mdist < 140) {
-          const alpha = (1 - mdist / 140) * 0.25;
-          ctx.strokeStyle = `rgba(168, 199, 250, ${alpha.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(pointer.x, pointer.y);
-          ctx.stroke();
-        }
-      }
-    }
-
     for (const st of stars) {
       ctx.beginPath();
       ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-      ctx.fillStyle = st.color;
+      ctx.fillStyle = st.accent ? '#a855f7' : starColor;
       ctx.globalAlpha = st.a;
       ctx.fill();
 
@@ -144,7 +113,6 @@ function initStarfield() {
         if (st.x > w) st.x = 0;
       }
     }
-    ctx.globalAlpha = 1;
 
     if (!prefersReducedMotion && !document.hidden) {
       animId = requestAnimationFrame(draw);
@@ -165,122 +133,6 @@ function initStarfield() {
   draw();
 }
 
-/* Filter projects on projects.html */
-function initProjectFilters() {
-  const buttons = document.querySelectorAll('.filter-chip');
-  const cards = document.querySelectorAll('.project-card');
-  const counter = document.getElementById('visible-projects-count');
-  if (!buttons.length || !cards.length) return;
-
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter || 'all';
-      buttons.forEach((b) => b.classList.toggle('active', b === btn));
-
-      let visibleCount = 0;
-      cards.forEach((card) => {
-        const categories = (card.dataset.category || '').split(' ');
-        const show = filter === 'all' || categories.includes(filter);
-        card.classList.toggle('hidden', !show);
-        if (show) visibleCount++;
-      });
-
-      if (counter) {
-        counter.textContent = String(visibleCount);
-      }
-    });
-  });
-}
-
-/* Interactive Shell on contacts.html */
-function initCliShell() {
-  const form = document.getElementById('cli-form');
-  const input = document.getElementById('cli-input');
-  const out = document.getElementById('cli-out');
-  if (!form || !input || !out) return;
-
-  const commands = {
-    help: [
-      'Команды:',
-      '  whoami    — о разработчике',
-      '  skills    — стек технологий',
-      '  projects  — 9 проектов на GitHub',
-      '  contact   — контакты',
-      '  clear     — очистить вывод',
-    ],
-    whoami: [
-      'Имя:     Зяблов Ярослав (N30N41KS)',
-      'Учёба:   КАИТ №20, 2-й курс, ИСП',
-      'Роль:    Android & Fullstack разработчик',
-      'ОС:      Arch Linux',
-      'Статус:  Открыт к стажировке и проектам',
-    ],
-    skills: [
-      'Mobile:     Kotlin, Java, Android SDK, AppWidgets, Flutter / Dart',
-      'Backend:    Python (aiogram 3, GigaChat API), C# (WPF), Cloudflare Workers',
-      'Databases:  SQLite, PostgreSQL (PL/pgSQL)',
-      'Frontend:   JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Telegram Mini Apps',
-    ],
-    projects: [
-      '1. AutoFix — Android-приложение для автосервиса (Java/Kotlin, SQLite)',
-      '2. chemp_android — мобильное приложение на Flutter / Dart',
-      '3. android-labs — виджеты и модули Android (Kotlin)',
-      '4. CPPK-BOT — Telegram-бот поддержки ж/д (Python, aiogram 3, GigaChat)',
-      '5. cppk-webapp — Telegram Mini App со схемами маршрутов',
-      '6. HelpDesk — тикет-система на C# (WPF / XAML)',
-      '7. OP_BD — схемы и SQL-скрипты PostgreSQL (PL/pgSQL)',
-      '8. CyberCore (webcfgpc) — магазин и конфигуратор ПК',
-      '9. sitevolbor — информационный SPA по вольной борьбе',
-    ],
-    contact: [
-      'Telegram: https://t.me/N30N41Kz',
-      'GitHub:   https://github.com/N30N41KS',
-      'Email:    zya1901@yandex.ru',
-    ],
-  };
-
-  const appendLine = (text, cls = 'text-[#c4c7c5]') => {
-    const div = document.createElement('div');
-    div.className = `whitespace-pre-wrap ${cls}`;
-    div.textContent = text;
-    out.appendChild(div);
-    out.scrollTop = out.scrollHeight;
-  };
-
-  const runCmd = (raw) => {
-    const cmd = raw.trim().toLowerCase();
-    if (!cmd) return;
-    appendLine(`$ ${cmd}`, 'text-[#a8c7fa]');
-
-    if (cmd === 'clear') {
-      out.textContent = '';
-      appendLine('Введите команду или выберите одну из кнопок выше.', 'text-[#9aa0a6]');
-      return;
-    }
-
-    const lines = commands[cmd];
-    if (lines) {
-      lines.forEach((line) => appendLine(line, 'text-[#e3e3e3]'));
-    } else {
-      appendLine(`Команда "${cmd}" не найдена. Введите help.`, 'text-amber-300');
-    }
-  };
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    runCmd(input.value);
-    input.value = '';
-  });
-
-  document.querySelectorAll('.cli-chip').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      runCmd(btn.dataset.cmd || '');
-      input.focus();
-    });
-  });
-}
-
-/* Shared AI Assistant Chat Widget */
 function initChatWidget() {
   const chatWindow = document.getElementById('ai-chat-window');
   const chatMessages = document.getElementById('ai-chat-messages');
@@ -370,9 +222,9 @@ function initChatWidget() {
         body: JSON.stringify({ text, sessionId }),
       });
       const data = await res.json();
-      replyText = data.reply || (res.ok ? 'Пустой ответ от ИИ.' : 'Ошибка на сервере.');
+      replyText = data.reply || (res.ok ? 'Пустой ответ от ИИ.' : 'Ошибка на сервере-посреднике.');
     } catch (e) {
-      replyText = 'Сервер ИИ сейчас недоступен. Попробуйте чуть позже.';
+      replyText = 'Сервер ИИ сейчас отдыхает. Попробуй чуть позже!';
     }
 
     loader.remove();
@@ -431,7 +283,7 @@ function createTypingLoader() {
   const loader = document.createElement('div');
   loader.id = 'typing-indicator';
   loader.className =
-    'self-start rounded-2xl border border-white/10 bg-[#1e232e] px-3.5 py-2.5 typing-indicator';
+    'self-start bg-white border border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700 dark:shadow-none p-3 rounded-2xl rounded-tl-none typing-indicator';
   for (let i = 0; i < 3; i++) {
     loader.appendChild(document.createElement('span'));
   }
@@ -441,8 +293,8 @@ function createTypingLoader() {
 function appendMessageBubble(container, text, isUser) {
   const div = document.createElement('div');
   div.className = isUser
-    ? 'self-end rounded-2xl rounded-tr-sm bg-[#a8c7fa] text-[#062e6f] font-medium px-3.5 py-2.5 max-w-[85%] text-sm whitespace-pre-wrap break-words'
-    : 'self-start rounded-2xl rounded-tl-sm border border-white/10 bg-[#1e232e] text-[#e3e3e3] px-3.5 py-2.5 max-w-[85%] text-sm whitespace-pre-wrap break-words';
+    ? 'self-end bg-purple-600 text-white p-3 rounded-2xl rounded-tr-none max-w-[85%] text-sm whitespace-pre-wrap break-words'
+    : 'self-start bg-white text-gray-800 border border-gray-200 shadow-sm dark:bg-gray-800 dark:text-gray-200 dark:border-gray-700 dark:shadow-none p-3 rounded-2xl rounded-tl-none max-w-[85%] text-sm whitespace-pre-wrap break-words';
 
   renderSafeTextWithLinks(div, String(text).replace(/\*/g, ''));
   container.appendChild(div);
@@ -467,7 +319,7 @@ function renderSafeTextWithLinks(targetEl, text) {
     link.href = cleanUrl;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.className = 'underline text-[#a8c7fa] hover:text-white break-all';
+    link.className = 'underline text-purple-600 dark:text-purple-400 hover:opacity-80 break-all';
     link.textContent = cleanUrl;
     targetEl.appendChild(link);
 
