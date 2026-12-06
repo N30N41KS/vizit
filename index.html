@@ -4,8 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Зяблов Ярослав | Портфолио разработчика</title>
+  <meta name="description" content="Портфолио Ярослава Зяблова (N30N41Ks) — студент ИСП (КАИТ №20), Android и Fullstack разработчик: Kotlin, Java, Python, aiogram 3, JS.">
+  <meta property="og:title" content="Зяблов Ярослав | Портфолио разработчика">
+  <meta property="og:description" content="Проекты на Android (Kotlin/Java), Telegram-боты на Python (aiogram 3, GigaChat) и веб-приложения.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://n30n41ks.github.io/vizit/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%239333ea'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='monospace' font-weight='bold' font-size='26'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@1.88.0/dist/umd/lucide.min.js"></script>
   <style>
     body { transition: background-color 0.5s ease, color 0.5s ease; }
     
@@ -245,7 +251,7 @@
     <i data-lucide="sparkles" class="w-6 h-6 pointer-events-none"></i>
   </button>
 
-  <div id="ai-chat-window" class="fixed bottom-24 right-6 w-[90vw] sm:w-96 bg-[#111] border border-gray-700 rounded-2xl shadow-2xl flex-col hidden z-50 overflow-hidden transform transition-all duration-500">
+  <div id="ai-chat-window" class="fixed bottom-24 right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-96 bg-[#111] border border-gray-700 rounded-2xl shadow-2xl flex-col hidden z-50 overflow-hidden transform transition-all duration-500">
     
     <div id="ai-chat-header" class="bg-gray-800 p-4 border-b border-gray-700 flex justify-between items-center transition-colors duration-500">
       <div class="flex items-center gap-2">
@@ -270,7 +276,7 @@
 
     <div id="ai-chat-input-area" class="p-3 bg-gray-800 border-t border-gray-700 transition-colors duration-500">
       <form id="ai-chat-form" class="flex gap-2 relative">
-        <input type="text" id="ai-chat-input" placeholder="Задайте вопрос..." class="w-full bg-gray-900 text-white rounded-xl px-4 py-2 text-sm border border-gray-700 focus:outline-none focus:border-purple-500 transition-colors duration-500" autocomplete="off">
+        <input type="text" id="ai-chat-input" maxlength="500" placeholder="Задайте вопрос..." class="w-full bg-gray-900 text-white rounded-xl px-4 py-2 text-sm border border-gray-700 focus:outline-none focus:border-purple-500 transition-colors duration-500" autocomplete="off">
         <button type="submit" id="ai-chat-submit" class="bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white p-2 rounded-xl transition-colors shrink-0 cursor-pointer" aria-label="Отправить">
           <i data-lucide="send" class="w-4 h-4 pointer-events-none"></i>
         </button>
@@ -313,96 +319,109 @@
       const chatForm = document.getElementById('ai-chat-form');
       const chatSubmit = document.getElementById('ai-chat-submit');
 
-      if (btnTheme) {
-        btnTheme.addEventListener('click', () => {
-          isDark = !isDark;
+      const AI_API_URL = "https://vizit-ai-backend.n30n41ks.workers.dev";
+
+      const applyTheme = (dark) => {
+        isDark = dark;
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        if (btnTheme) {
           btnTheme.innerHTML = `<i data-lucide="${isDark ? 'sun' : 'moon'}" class="w-5 h-5"></i>`;
           btnTheme.className = isDark
             ? "p-2 rounded-full transition-all duration-300 bg-gray-900 hover:bg-gray-800 text-yellow-400"
             : "p-2 rounded-full transition-all duration-300 bg-gray-100 hover:bg-gray-200 text-slate-700";
+        }
 
-          body.className = isDark
-            ? "min-h-screen font-sans transition-colors duration-500 relative bg-black text-gray-200"
-            : "min-h-screen font-sans transition-colors duration-500 relative bg-[#f8f9fa] text-gray-800";
+        body.className = isDark
+          ? "min-h-screen font-sans transition-colors duration-500 relative bg-black text-gray-200"
+          : "min-h-screen font-sans transition-colors duration-500 relative bg-[#f8f9fa] text-gray-800";
 
-          navbar.className = isDark
-            ? "fixed top-0 w-full z-40 backdrop-blur-md border-b transition-colors duration-500 bg-black/70 border-gray-800"
-            : "fixed top-0 w-full z-40 backdrop-blur-md border-b transition-colors duration-500 bg-white/70 border-gray-200 shadow-sm";
+        navbar.className = isDark
+          ? "fixed top-0 w-full z-40 backdrop-blur-md border-b transition-colors duration-500 bg-black/70 border-gray-800"
+          : "fixed top-0 w-full z-40 backdrop-blur-md border-b transition-colors duration-500 bg-white/70 border-gray-200 shadow-sm";
 
-          roleText.className = isDark ? "text-xl font-medium text-purple-400" : "text-xl font-medium text-purple-600";
-          eduText.className = isDark ? "flex items-center gap-2 text-sm text-gray-400" : "flex items-center gap-2 text-sm text-gray-500";
-          locText.className = isDark ? "flex items-center gap-2 text-sm text-gray-400" : "flex items-center gap-2 text-sm text-gray-500";
-          aboutText.className = isDark ? "text-base leading-relaxed text-gray-400" : "text-base leading-relaxed text-gray-600";
+        roleText.className = isDark ? "text-xl font-medium text-purple-400" : "text-xl font-medium text-purple-600";
+        eduText.className = isDark ? "flex items-center gap-2 text-sm text-gray-400" : "flex items-center gap-2 text-sm text-gray-500";
+        locText.className = isDark ? "flex items-center gap-2 text-sm text-gray-400" : "flex items-center gap-2 text-sm text-gray-500";
+        aboutText.className = isDark ? "text-base leading-relaxed text-gray-400" : "text-base leading-relaxed text-gray-600";
 
-          dividers.forEach(d => {
-            if (d) d.className = isDark
-              ? "w-full h-px my-12 bg-gradient-to-r from-transparent via-gray-800 to-transparent"
-              : "w-full h-px my-12 bg-gradient-to-r from-transparent via-gray-300 to-transparent";
-          });
-
-          contactsBox.className = isDark
-            ? "p-8 rounded-3xl border text-center bg-[#0a0a0a] border-gray-800"
-            : "p-8 rounded-3xl border text-center bg-white border-gray-200 shadow-sm";
-          contactsText.className = isDark ? "mb-8 max-w-lg mx-auto text-gray-400" : "mb-8 max-w-lg mx-auto text-gray-600";
-          footer.className = isDark ? "py-8 text-center text-sm text-gray-500" : "py-8 text-center text-sm text-gray-400";
-
-          document.querySelectorAll('.skill-chip').forEach(el => {
-            el.className = isDark
-              ? "skill-chip px-3 py-1 text-sm rounded-full font-medium transition-colors bg-[#111111] border border-gray-800 text-gray-300 hover:border-purple-500/50 hover:text-purple-400"
-              : "skill-chip px-3 py-1 text-sm rounded-full font-medium transition-colors bg-white border border-gray-200 text-gray-700 shadow-sm hover:border-purple-500/50 hover:text-purple-600";
-          });
-
-          document.querySelectorAll('.project-card').forEach(el => {
-            el.className = isDark
-              ? "project-card group flex flex-col justify-between p-6 rounded-2xl border transition-all duration-300 bg-[#0a0a0a] border-gray-800 hover:border-purple-500/50 hover:shadow-[0_0_20px_rgba(168,85,247,0.1)]"
-              : "project-card group flex flex-col justify-between p-6 rounded-2xl border transition-all duration-300 bg-white border-gray-200 shadow-sm hover:border-purple-400 hover:shadow-lg";
-          });
-
-          document.querySelectorAll('.project-desc').forEach(el => {
-            el.className = isDark ? "project-desc text-sm mb-6 text-gray-400" : "project-desc text-sm mb-6 text-gray-600";
-          });
-
-          document.querySelectorAll('.tag').forEach(el => {
-            el.className = isDark ? "tag text-xs px-2 py-1 rounded-md bg-gray-900 text-gray-300" : "tag text-xs px-2 py-1 rounded-md bg-gray-100 text-gray-600";
-          });
-
-          document.querySelectorAll('.project-link').forEach(el => {
-            el.className = isDark
-              ? "project-link inline-flex items-center gap-2 text-sm font-semibold transition-colors text-gray-300 hover:text-purple-400"
-              : "project-link inline-flex items-center gap-2 text-sm font-semibold transition-colors text-gray-700 hover:text-purple-600";
-          });
-
-          const isHidden = chatWindow.classList.contains('hidden');
-          chatWindow.className = (isDark
-            ? "fixed bottom-24 right-6 w-[90vw] sm:w-96 bg-[#111] border border-gray-700 rounded-2xl shadow-2xl flex-col z-50 overflow-hidden transform transition-all duration-500 "
-            : "fixed bottom-24 right-6 w-[90vw] sm:w-96 bg-white border border-gray-200 rounded-2xl shadow-2xl flex-col z-50 overflow-hidden transform transition-all duration-500 ") + (isHidden ? "hidden" : "flex");
-
-          chatHeader.className = isDark
-            ? "bg-gray-800 p-4 border-b border-gray-700 flex justify-between items-center transition-colors duration-500"
-            : "bg-gray-100 p-4 border-b border-gray-200 flex justify-between items-center transition-colors duration-500";
-          chatTitle.className = isDark ? "text-white font-bold text-sm" : "text-gray-800 font-bold text-sm";
-          chatClose.className = isDark ? "text-gray-400 hover:text-white cursor-pointer" : "text-gray-500 hover:text-gray-800 cursor-pointer";
-          chatMessages.className = isDark
-            ? "p-4 h-80 overflow-y-auto flex flex-col gap-3 bg-[#0a0a0a] transition-colors duration-500"
-            : "p-4 h-80 overflow-y-auto flex flex-col gap-3 bg-gray-50 transition-colors duration-500";
-          chatInputArea.className = isDark
-            ? "p-3 bg-gray-800 border-t border-gray-700 transition-colors duration-500"
-            : "p-3 bg-white border-t border-gray-200 transition-colors duration-500";
-          chatInput.className = isDark
-            ? "w-full bg-gray-900 text-white rounded-xl px-4 py-2 text-sm border border-gray-700 focus:outline-none focus:border-purple-500"
-            : "w-full bg-gray-100 text-gray-800 rounded-xl px-4 py-2 text-sm border border-gray-300 focus:outline-none focus:border-purple-500";
-
-          document.querySelectorAll('.ai-msg').forEach(msg => {
-            msg.className = isDark
-              ? "ai-msg self-start bg-gray-800 text-gray-200 p-3 rounded-2xl rounded-tl-none max-w-[85%] text-sm border border-gray-700"
-              : "ai-msg self-start bg-white text-gray-800 p-3 rounded-2xl rounded-tl-none max-w-[85%] text-sm border border-gray-200 shadow-sm";
-          });
-          refreshIcons();
+        dividers.forEach(d => {
+          if (d) d.className = isDark
+            ? "w-full h-px my-12 bg-gradient-to-r from-transparent via-gray-800 to-transparent"
+            : "w-full h-px my-12 bg-gradient-to-r from-transparent via-gray-300 to-transparent";
         });
+
+        contactsBox.className = isDark
+          ? "p-8 rounded-3xl border text-center bg-[#0a0a0a] border-gray-800"
+          : "p-8 rounded-3xl border text-center bg-white border-gray-200 shadow-sm";
+        contactsText.className = isDark ? "mb-8 max-w-lg mx-auto text-gray-400" : "mb-8 max-w-lg mx-auto text-gray-600";
+        footer.className = isDark ? "py-8 text-center text-sm text-gray-500" : "py-8 text-center text-sm text-gray-400";
+
+        document.querySelectorAll('.skill-chip').forEach(el => {
+          el.className = isDark
+            ? "skill-chip px-3 py-1 text-sm rounded-full font-medium transition-colors bg-[#111111] border border-gray-800 text-gray-300 hover:border-purple-500/50 hover:text-purple-400"
+            : "skill-chip px-3 py-1 text-sm rounded-full font-medium transition-colors bg-white border border-gray-200 text-gray-700 shadow-sm hover:border-purple-500/50 hover:text-purple-600";
+        });
+
+        document.querySelectorAll('.project-card').forEach(el => {
+          el.className = isDark
+            ? "project-card group flex flex-col justify-between p-6 rounded-2xl border transition-all duration-300 bg-[#0a0a0a] border-gray-800 hover:border-purple-500/50 hover:shadow-[0_0_20px_rgba(168,85,247,0.1)]"
+            : "project-card group flex flex-col justify-between p-6 rounded-2xl border transition-all duration-300 bg-white border-gray-200 shadow-sm hover:border-purple-400 hover:shadow-lg";
+        });
+
+        document.querySelectorAll('.project-desc').forEach(el => {
+          el.className = isDark ? "project-desc text-sm mb-6 text-gray-400" : "project-desc text-sm mb-6 text-gray-600";
+        });
+
+        document.querySelectorAll('.tag').forEach(el => {
+          el.className = isDark ? "tag text-xs px-2 py-1 rounded-md bg-gray-900 text-gray-300" : "tag text-xs px-2 py-1 rounded-md bg-gray-100 text-gray-600";
+        });
+
+        document.querySelectorAll('.project-link').forEach(el => {
+          el.className = isDark
+            ? "project-link inline-flex items-center gap-2 text-sm font-semibold transition-colors text-gray-300 hover:text-purple-400"
+            : "project-link inline-flex items-center gap-2 text-sm font-semibold transition-colors text-gray-700 hover:text-purple-600";
+        });
+
+        const isHidden = chatWindow.classList.contains('hidden');
+        chatWindow.className = (isDark
+          ? "fixed bottom-24 right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-96 bg-[#111] border border-gray-700 rounded-2xl shadow-2xl flex-col z-50 overflow-hidden transform transition-all duration-500 "
+          : "fixed bottom-24 right-4 sm:right-6 w-[calc(100vw-2rem)] sm:w-96 bg-white border border-gray-200 rounded-2xl shadow-2xl flex-col z-50 overflow-hidden transform transition-all duration-500 ") + (isHidden ? "hidden" : "flex");
+
+        chatHeader.className = isDark
+          ? "bg-gray-800 p-4 border-b border-gray-700 flex justify-between items-center transition-colors duration-500"
+          : "bg-gray-100 p-4 border-b border-gray-200 flex justify-between items-center transition-colors duration-500";
+        chatTitle.className = isDark ? "text-white font-bold text-sm" : "text-gray-800 font-bold text-sm";
+        chatClose.className = isDark ? "text-gray-400 hover:text-white cursor-pointer" : "text-gray-500 hover:text-gray-800 cursor-pointer";
+        chatMessages.className = isDark
+          ? "p-4 h-80 overflow-y-auto flex flex-col gap-3 bg-[#0a0a0a] transition-colors duration-500"
+          : "p-4 h-80 overflow-y-auto flex flex-col gap-3 bg-gray-50 transition-colors duration-500";
+        chatInputArea.className = isDark
+          ? "p-3 bg-gray-800 border-t border-gray-700 transition-colors duration-500"
+          : "p-3 bg-white border-t border-gray-200 transition-colors duration-500";
+        chatInput.className = isDark
+          ? "w-full bg-gray-900 text-white rounded-xl px-4 py-2 text-sm border border-gray-700 focus:outline-none focus:border-purple-500"
+          : "w-full bg-gray-100 text-gray-800 rounded-xl px-4 py-2 text-sm border border-gray-300 focus:outline-none focus:border-purple-500";
+
+        document.querySelectorAll('.ai-msg').forEach(msg => {
+          msg.className = isDark
+            ? "ai-msg self-start bg-gray-800 text-gray-200 p-3 rounded-2xl rounded-tl-none max-w-[85%] text-sm border border-gray-700"
+            : "ai-msg self-start bg-white text-gray-800 p-3 rounded-2xl rounded-tl-none max-w-[85%] text-sm border border-gray-200 shadow-sm";
+        });
+        refreshIcons();
+      };
+
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light') {
+        applyTheme(false);
+      }
+
+      if (btnTheme) {
+        btnTheme.addEventListener('click', () => applyTheme(!isDark));
       }
 
       if (canvas) {
         const ctx = canvas.getContext('2d');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const stars = Array.from({ length: 140 }, () => ({
           x: Math.random() * window.innerWidth,
           y: Math.random() * window.innerHeight,
@@ -417,6 +436,7 @@
         window.addEventListener('resize', resize);
         resize();
 
+        let animId = null;
         const draw = () => {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
           stars.forEach(st => {
@@ -425,26 +445,47 @@
             ctx.fillStyle = st.s ? '#a855f7' : (isDark ? '#ffffff' : '#94a3b8');
             ctx.globalAlpha = st.a;
             ctx.fill();
-            st.y -= st.vy; st.x += st.vx;
-            if (st.y < 0) { st.y = canvas.height; st.x = Math.random() * canvas.width; }
-            if (st.x < 0) st.x = canvas.width;
-            if (st.x > canvas.width) st.x = 0;
+            if (!prefersReducedMotion) {
+              st.y -= st.vy; st.x += st.vx;
+              if (st.y < 0) { st.y = canvas.height; st.x = Math.random() * canvas.width; }
+              if (st.x < 0) st.x = canvas.width;
+              if (st.x > canvas.width) st.x = 0;
+            }
           });
-          requestAnimationFrame(draw);
+          if (!prefersReducedMotion && !document.hidden) {
+            animId = requestAnimationFrame(draw);
+          }
         };
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden && animId) {
+            cancelAnimationFrame(animId);
+            animId = null;
+          } else if (!document.hidden && !prefersReducedMotion && !animId) {
+            draw();
+          }
+        });
         draw();
       }
 
+      const openChat = () => {
+        chatWindow.classList.remove('hidden');
+        chatWindow.classList.add('flex');
+        chatToggle.classList.add('hidden');
+        if (chatInput) chatInput.focus();
+      };
+      const closeChat = () => {
+        chatWindow.classList.add('hidden');
+        chatWindow.classList.remove('flex');
+        chatToggle.classList.remove('hidden');
+      };
+
       if (chatToggle && chatWindow && chatClose) {
-        chatToggle.addEventListener('click', () => {
-          chatWindow.classList.remove('hidden');
-          chatWindow.classList.add('flex');
-          chatToggle.classList.add('hidden');
-        });
-        chatClose.addEventListener('click', () => {
-          chatWindow.classList.add('hidden');
-          chatWindow.classList.remove('flex');
-          chatToggle.classList.remove('hidden');
+        chatToggle.addEventListener('click', openChat);
+        chatClose.addEventListener('click', closeChat);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !chatWindow.classList.contains('hidden')) {
+            closeChat();
+          }
         });
       }
 
@@ -473,6 +514,13 @@
           appendMessage(text, true);
           chatInput.value = '';
 
+          if (AI_API_URL.includes('<your-subdomain>')) {
+            appendMessage("Бэкенд ИИ ещё не привязан к сайту. Напиши Ярославу в Telegram @N30N41Kz!", false);
+            isSending = false;
+            if (chatSubmit) chatSubmit.disabled = false;
+            return;
+          }
+
           const loader = document.createElement('div');
           loader.id = "typing-indicator";
           loader.className = isDark
@@ -484,19 +532,21 @@
 
           let sessionId = localStorage.getItem("chat_session_id");
           if (!sessionId) {
-            sessionId = "session_" + Math.random().toString(36).slice(2) + "_" + Date.now();
+            sessionId = (window.crypto && crypto.randomUUID)
+              ? crypto.randomUUID()
+              : "session_" + Math.random().toString(36).slice(2) + "_" + Date.now();
             localStorage.setItem("chat_session_id", sessionId);
           }
 
           try {
-            const res = await fetch("https://eoeispwtrzqm597.m.pipedream.net", {
+            const res = await fetch(AI_API_URL, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ text, sessionId })
             });
             const data = await res.json();
             loader.remove();
-            appendMessage(res.ok ? (data.reply || "Пустой ответ от ИИ.") : "Ошибка на сервере-посреднике.", false);
+            appendMessage(data.reply || (res.ok ? "Пустой ответ от ИИ." : "Ошибка на сервере-посреднике."), false);
           } catch (err) {
             loader.remove();
             appendMessage("Сервер ИИ сейчас отдыхает. Попробуй чуть позже!", false);

@@ -1,0 +1,15 @@
+name = "vizit-ai-backend"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# Разрешённые Origin для CORS (запросы с фронтенда GitHub Pages)
+[vars]
+ALLOWED_ORIGINS = "https://n30n41ks.github.io"
+OPENROUTER_MODEL = "google/gemma-4-26b-a4b-it:free"
+
+# Хранилище сессий диалогов (замена data_store из Pipedream).
+# После создания KV в Cloudflare (`npx wrangler kv namespace create CHATS_KV`
+# или через панель Cloudflare Workers & Pages -> KV), вставьте полученный id ниже:
+[[kv_namespaces]]
+binding = "CHATS_KV"
+id = "e4f611e9646e4282b160d5ca1d130459"
